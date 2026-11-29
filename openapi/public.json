@@ -1776,13 +1776,6 @@
             "required": true,
             "type": "integer",
             "x-example": 4099
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1829,15 +1822,6 @@
       "get": {
         "description": "Returns Klook's attractions-vertical category set: the flat list of attraction categories with ids, names and listing URLs, plus the vertical's root category (\"Attraction tickets\"). Use a category_id with /klook/attractions/search to narrow listings; this list is the authoritative value space for that parameter.",
         "operationId": "klook-attractions-categories",
-        "parameters": [
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
-          }
-        ],
         "produces": [
           "application/json"
         ],
@@ -1884,13 +1868,6 @@
             "name": "country_id",
             "type": "integer",
             "x-example": 12
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1955,13 +1932,6 @@
             ],
             "in": "query",
             "name": "type",
-            "type": "string"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
             "type": "string"
           }
         ],
@@ -2082,13 +2052,6 @@
             "name": "per_page",
             "type": "integer",
             "x-example": 20
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2145,13 +2108,6 @@
             "name": "limit",
             "type": "integer",
             "x-example": 10
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2192,15 +2148,6 @@
       "get": {
         "description": "Returns Klook's complete filterable activity category tree with ids, names and listing URLs. Use a category_id with /klook/search to narrow results; the tree is the authoritative value space for that parameter.",
         "operationId": "klook-categories",
-        "parameters": [
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
-          }
-        ],
         "produces": [
           "application/json"
         ],
@@ -2267,13 +2214,6 @@
             "name": "per_page",
             "type": "integer",
             "x-example": 100
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2314,15 +2254,6 @@
       "get": {
         "description": "Returns Klook's bookable country list and its destination-guide tree: the popular areas and the full country groups with their leaf cities, with city ids and listing URLs. Use a city_id with /klook/search to browse that destination.",
         "operationId": "klook-destinations",
-        "parameters": [
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
-          }
-        ],
         "produces": [
           "application/json"
         ],
@@ -2355,15 +2286,6 @@
       "get": {
         "description": "Returns Klook's curated hot lists: named groups of popular destinations and popular activities, the Travel Must-Haves category group, and the short vertical menu published alongside them. Destination entries carry a city id and country name plus a landing link; use a city entry's id with /klook/search or /klook/destinations. Activity entries carry the activity id and display name. An empty hot list is a valid answer, not an error.",
         "operationId": "klook-hot",
-        "parameters": [
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
-          }
-        ],
         "produces": [
           "application/json"
         ],
@@ -2396,15 +2318,6 @@
       "get": {
         "description": "Returns Klook's published interest-topic landing pages, read from its en-US interest sitemap. Each entry carries the interest id, the landing-page slug, the optional city id or country id the page is scoped to, and the absolute landing URL. The same interest id appears more than once: once unscoped, and again scoped to a country or a city, because each is a separately published landing page. Use an interest id as the interest_tag value with /klook/search (browse only, not with query); the context-scoped interest options for a specific destination are published by /klook/search/filters.",
         "operationId": "klook-interests",
-        "parameters": [
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
-          }
-        ],
         "produces": [
           "application/json"
         ],
@@ -2444,13 +2357,6 @@
             "name": "city_id",
             "type": "integer",
             "x-example": 28
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2509,13 +2415,6 @@
             ],
             "in": "query",
             "name": "vertical",
-            "type": "string"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
             "type": "string"
           }
         ],
@@ -2650,13 +2549,6 @@
             "name": "per_page",
             "type": "integer",
             "x-example": 20
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2722,13 +2614,6 @@
             "name": "category_id",
             "type": "integer",
             "x-example": 3
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2783,13 +2668,6 @@
             "name": "country_id",
             "type": "integer",
             "x-example": 12
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2838,13 +2716,6 @@
             "required": true,
             "type": "string",
             "x-example": "tokyo"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2901,13 +2772,6 @@
             "name": "limit",
             "type": "integer",
             "x-example": 10
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2948,15 +2812,6 @@
       "get": {
         "description": "Returns Klook's navigation vertical menu: the top-level product verticals (Things to do, WiFi & SIM Card, Transportation, Train Tickets & Passes, Food & Dining) with every child entry nested. Each entry carries Klook's own type/template key, display label, icon key and absolute listing link. Use the menu to discover which product families Klook currently sells; the things_to_do children are the template_id value space the search page accepts.",
         "operationId": "klook-verticals",
-        "parameters": [
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
-          }
-        ],
         "produces": [
           "application/json"
         ],

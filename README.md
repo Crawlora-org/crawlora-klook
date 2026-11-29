@@ -8,7 +8,7 @@ Official Crawlora client packages for the hosted Klook API. Access 19 API endpoi
 - Python: [`crawlora-klook`](python/README.md)
 - Go: [`github.com/Crawlora-org/crawlora-klook`](go.mod)
 - Ruby: [`crawlora-klook`](ruby/README.md)
-- Java: [`net.crawlora:crawlora-klook:0.1.0`](java/README.md)
+- Java: [`net.crawlora:crawlora-klook:0.2.0`](java/README.md)
 - PHP: [`crawlora/klook`](php/README.md)
 - Rust: [`crawlora-klook`](rust/README.md)
 

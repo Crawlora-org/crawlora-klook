@@ -26,7 +26,7 @@ final class Client
     private ?\Closure $transport;
 
     public const PLATFORM = 'klook';
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.2.0';
     public const OPERATION_COUNT = 19;
     public const OPERATION_IDS = ["klook-activity", "klook-attractions-categories", "klook-attractions-destinations", "klook-attractions-highlights", "klook-attractions-search", "klook-attractions-suggest", "klook-categories", "klook-cities", "klook-destinations", "klook-hot", "klook-interests", "klook-recommendations", "klook-reviews", "klook-search", "klook-search-filters", "klook-search-hot-keywords", "klook-search-unified", "klook-suggest", "klook-verticals"];
 
@@ -57,7 +57,7 @@ JSON, true, 512, JSON_THROW_ON_ERROR);
         $url = $this->buildUrl($operation, $params);
         $headers = [
             'x-api-key: ' . $this->apiKey,
-            'User-Agent: crawlora-klook-php/0.1.0',
+            'User-Agent: crawlora-klook-php/0.2.0',
             'Accept: ' . (in_array('text/plain', $operation['produces'], true) ? 'application/json, text/plain' : 'application/json'),
         ];
         if ($payload !== null) {

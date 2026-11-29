@@ -26,7 +26,7 @@ test("serializes required query/path values, adds API key and platform User-Agen
   await client.request("klook-activity", {"activity_id": 1});
   assert.match(seen.url, /\/klook\/activities\/[^/]+/);
   assert.equal(seen.headers["x-api-key"], "secret");
-  assert.equal(seen.headers["user-agent"], "crawlora-klook-js/0.1.0");
+  assert.equal(seen.headers["user-agent"], "crawlora-klook-js/0.2.0");
 });
 
 test("allows caller User-Agent override and response text mode", async () => {

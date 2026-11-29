@@ -7,7 +7,7 @@ from .async_client import AsyncCrawloraClient
 class KlookClient(CrawloraClient):
     """Synchronous Klook API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-klook-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-klook-python/0.2.0')
         super().__init__(*args, **kwargs)
 
     def activity(self, **params: Any) -> Any:
@@ -127,7 +127,7 @@ class KlookClient(CrawloraClient):
 class AsyncKlookClient(AsyncCrawloraClient):
     """Asynchronous Klook API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-klook-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-klook-python/0.2.0')
         super().__init__(*args, **kwargs)
 
     async def activity(self, **params: Any) -> Any:
