@@ -1,0 +1,3005 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "klook.ActivityResponse": {
+      "properties": {
+        "activity_id": {
+          "example": 4099,
+          "type": "integer"
+        },
+        "activity_type": {
+          "type": "string"
+        },
+        "booked": {
+          "description": "Booked is Klook's participant-count label (for example \"300K+ booked\").",
+          "example": "300K+ booked",
+          "type": "string"
+        },
+        "city_id": {
+          "example": 5568,
+          "type": "integer"
+        },
+        "city_name": {
+          "example": "California",
+          "type": "string"
+        },
+        "country_code": {
+          "description": "CountryCode is the ISO country code of the activity's country.",
+          "example": "US",
+          "type": "string"
+        },
+        "country_id": {
+          "example": 28,
+          "type": "integer"
+        },
+        "country_name": {
+          "example": "United States",
+          "type": "string"
+        },
+        "date_description": {
+          "description": "DateDescription is the date-selection prompt (\"Please select a visit date\").",
+          "type": "string"
+        },
+        "discount_percent": {
+          "description": "DiscountPercent is the percentage off the market price.",
+          "example": 12,
+          "type": "integer"
+        },
+        "first_publish_time": {
+          "description": "FirstPublishTime is when Klook first published the activity (UTC string as served).",
+          "example": "2017-06-01 12:08:06",
+          "type": "string"
+        },
+        "hot_state": {
+          "description": "HotState is Klook's demand label (for example normal).",
+          "example": "normal",
+          "type": "string"
+        },
+        "image_file": {
+          "description": "ImageFile is the bare CDN file name behind image_url.",
+          "example": "ftbun9szqr8m7dyea7on.jpg",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "language": {
+          "example": "en_US",
+          "type": "string"
+        },
+        "latitude": {
+          "example": 34.1392323,
+          "type": "number"
+        },
+        "leaf_category_id": {
+          "example": 416,
+          "type": "integer"
+        },
+        "longitude": {
+          "example": -118.3543835,
+          "type": "number"
+        },
+        "min_trip": {
+          "description": "MinTrip is the minimum party size Klook requires, when set.",
+          "type": "integer"
+        },
+        "package_count": {
+          "example": 8,
+          "type": "integer"
+        },
+        "package_id": {
+          "description": "PackageID is the default package behind the card price; PackageCount is how many packages the activity sells.",
+          "example": 343282,
+          "type": "integer"
+        },
+        "price": {
+          "$ref": "#/definitions/klook.Price"
+        },
+        "published": {
+          "description": "Published is Klook's published flag when present.",
+          "type": "boolean"
+        },
+        "published_languages": {
+          "description": "PublishedLanguages lists the locales the activity is published in; Language is the card's own locale.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rating": {
+          "example": 4.8,
+          "type": "number"
+        },
+        "review_count": {
+          "example": 6037,
+          "type": "integer"
+        },
+        "sold_out": {
+          "example": false,
+          "type": "boolean"
+        },
+        "start_time": {
+          "description": "StartTime is the earliest bookable start Klook shows for the card price.",
+          "example": "2026-11-29 00:00:00",
+          "type": "string"
+        },
+        "sub_category_id": {
+          "description": "SubCategoryID and LeafCategoryID are Klook's category ids for the activity.",
+          "example": 415,
+          "type": "integer"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "example": "Universal Studios Hollywood Tickets",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.klook.com/en-US/activity/4099-universal-studios-hollywood-ticket-los-angeles/",
+          "type": "string"
+        },
+        "video_url": {
+          "description": "VideoURL is the promotional video Klook attaches to the card.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.ActivitySummary": {
+      "properties": {
+        "activity_id": {
+          "example": 4099,
+          "type": "integer"
+        },
+        "booked": {
+          "example": "10K+ booked",
+          "type": "string"
+        },
+        "category_id": {
+          "example": 558,
+          "type": "integer"
+        },
+        "display_price_value": {
+          "description": "DisplayPriceValue and OriginalPriceValue are the numeric display and\noriginal prices from Klook's tracking block, in the response currency.",
+          "example": 669,
+          "type": "number"
+        },
+        "image_alt": {
+          "type": "string"
+        },
+        "image_url": {
+          "description": "ImageURL is the primary card image; Images lists the whole gallery Klook returns.",
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "original_price_value": {
+          "example": 669,
+          "type": "number"
+        },
+        "participant_count": {
+          "description": "ParticipantCount is Klook's lifetime participant (booked) count for the product.",
+          "example": 44934,
+          "type": "integer"
+        },
+        "price": {
+          "$ref": "#/definitions/klook.Price"
+        },
+        "promo_tags": {
+          "description": "PromoTags are Klook's structured promotion badges (for example Sale / 40% off).",
+          "items": {
+            "$ref": "#/definitions/klook.PromoTag"
+          },
+          "type": "array"
+        },
+        "publish_status": {
+          "description": "PublishStatus is Klook's publish_info.publish_status code (1 = published).",
+          "example": 1,
+          "type": "integer"
+        },
+        "rating": {
+          "example": 4.8,
+          "type": "number"
+        },
+        "review_count": {
+          "example": 6037,
+          "type": "integer"
+        },
+        "seo_description": {
+          "description": "SEODescription is Klook's search-result description blurb.",
+          "type": "string"
+        },
+        "sold_out": {
+          "example": false,
+          "type": "boolean"
+        },
+        "summaries": {
+          "description": "Summaries are the short location and category labels shown on the card.",
+          "example": [
+            "Minamitsuru",
+            "Day trips"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "example": [
+            "Instant confirmation"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "example": "Universal Studios Hollywood Tickets",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.klook.com/en-US/activity/4099-universal-studios-hollywood-ticket-los-angeles/",
+          "type": "string"
+        },
+        "video_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.AttractionCountry": {
+      "properties": {
+        "activities": {
+          "items": {
+            "$ref": "#/definitions/klook.ActivitySummary"
+          },
+          "type": "array"
+        },
+        "country_id": {
+          "example": 1012,
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "example": "Japan",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.AttractionsCategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/klook.Category"
+          },
+          "type": "array"
+        },
+        "count": {
+          "example": 12,
+          "type": "integer"
+        },
+        "root": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/klook.Category"
+            }
+          ],
+          "description": "Root is the vertical root category (\"Attraction tickets\")."
+        }
+      },
+      "type": "object"
+    },
+    "klook.AttractionsDestinationsResponse": {
+      "properties": {
+        "city_id": {
+          "example": 28,
+          "type": "integer"
+        },
+        "countries": {
+          "items": {
+            "$ref": "#/definitions/klook.AttractionCountry"
+          },
+          "type": "array"
+        },
+        "country_count": {
+          "example": 7,
+          "type": "integer"
+        },
+        "country_id": {
+          "example": 12,
+          "type": "integer"
+        },
+        "hot_cities": {
+          "items": {
+            "$ref": "#/definitions/klook.NearbyCity"
+          },
+          "type": "array"
+        },
+        "nearby_cities": {
+          "items": {
+            "$ref": "#/definitions/klook.NearbyCity"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "klook.AttractionsHighlightsResponse": {
+      "properties": {
+        "button_text": {
+          "type": "string"
+        },
+        "button_url": {
+          "type": "string"
+        },
+        "city_id": {
+          "example": 28,
+          "type": "integer"
+        },
+        "count": {
+          "example": 2,
+          "type": "integer"
+        },
+        "country_id": {
+          "example": 12,
+          "type": "integer"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/klook.HighlightGroup"
+          },
+          "type": "array"
+        },
+        "type": {
+          "example": "city",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.AttractionsSearchResponse": {
+      "properties": {
+        "activities": {
+          "items": {
+            "$ref": "#/definitions/klook.ActivitySummary"
+          },
+          "type": "array"
+        },
+        "category_id": {
+          "example": 3,
+          "type": "integer"
+        },
+        "city_id": {
+          "example": 28,
+          "type": "integer"
+        },
+        "count": {
+          "example": 20,
+          "type": "integer"
+        },
+        "destination": {
+          "example": "Tokyo",
+          "type": "string"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "per_page": {
+          "example": 20,
+          "type": "integer"
+        },
+        "sort": {
+          "example": "recommended",
+          "type": "string"
+        },
+        "total": {
+          "example": 5186,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "klook.CategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/klook.Category"
+          },
+          "type": "array"
+        },
+        "count": {
+          "example": 56,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "klook.Category": {
+      "properties": {
+        "category_id": {
+          "example": 9,
+          "type": "integer"
+        },
+        "children": {
+          "items": {
+            "$ref": "#/definitions/klook.Category"
+          },
+          "type": "array"
+        },
+        "name": {
+          "example": "Tours",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.klook.com/en-US/experiences/list/?frontend_id_list=9",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.Country": {
+      "properties": {
+        "country_code": {
+          "example": "JP",
+          "type": "string"
+        },
+        "country_id": {
+          "example": 12,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Japan",
+          "type": "string"
+        },
+        "name_en": {
+          "example": "Japan",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.DestinationArea": {
+      "properties": {
+        "city_id": {
+          "example": 28,
+          "type": "integer"
+        },
+        "country_id": {
+          "example": 12,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Tokyo",
+          "type": "string"
+        },
+        "slug": {
+          "description": "Slug is the guide's seo_url for the area.",
+          "example": "tokyo",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.klook.com/en-US/experiences/list/tokyo-tours-experiences/c28/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.DestinationGroup": {
+      "properties": {
+        "area_type": {
+          "description": "AreaType is Klook's klook_area_type (1 for the country groups served).",
+          "example": 1,
+          "type": "integer"
+        },
+        "cities": {
+          "description": "Cities are the group's leaf cities; city_id is accepted by /klook/search.",
+          "items": {
+            "$ref": "#/definitions/klook.DestinationArea"
+          },
+          "type": "array"
+        },
+        "city_id": {
+          "description": "CityID is 0 for a country group; CountryID is the guide's country id.",
+          "type": "integer"
+        },
+        "country_id": {
+          "example": 12,
+          "type": "integer"
+        },
+        "klook_id": {
+          "description": "KlookID is the group's own id in the guide (a country id for country groups).",
+          "example": 12,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Japan",
+          "type": "string"
+        },
+        "slug": {
+          "example": "japan",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.DestinationRegion": {
+      "properties": {
+        "areas": {
+          "items": {
+            "$ref": "#/definitions/klook.DestinationArea"
+          },
+          "type": "array"
+        },
+        "groups": {
+          "description": "Groups is the region's full country-group tree with leaf cities.",
+          "items": {
+            "$ref": "#/definitions/klook.DestinationGroup"
+          },
+          "type": "array"
+        },
+        "popular_names": {
+          "description": "PopularNames is the guide's popular-area name list for the region.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "region_name": {
+          "example": "East Asia",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.DestinationsResponse": {
+      "properties": {
+        "area_count": {
+          "example": 120,
+          "type": "integer"
+        },
+        "city_count": {
+          "example": 297,
+          "type": "integer"
+        },
+        "countries": {
+          "items": {
+            "$ref": "#/definitions/klook.Country"
+          },
+          "type": "array"
+        },
+        "country_count": {
+          "example": 191,
+          "type": "integer"
+        },
+        "group_count": {
+          "description": "GroupCount is the number of country groups in the full guide tree and\nCityCount the number of distinct leaf cities across them.",
+          "example": 49,
+          "type": "integer"
+        },
+        "regions": {
+          "items": {
+            "$ref": "#/definitions/klook.DestinationRegion"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "klook.FilterCity": {
+      "properties": {
+        "city_id": {
+          "example": 28,
+          "type": "integer"
+        },
+        "country_id": {
+          "example": 12,
+          "type": "integer"
+        },
+        "country_name": {
+          "example": "Japan",
+          "type": "string"
+        },
+        "disabled": {
+          "description": "Disabled marks cities Klook lists but does not offer in this context.",
+          "example": false,
+          "type": "boolean"
+        },
+        "name": {
+          "example": "Tokyo",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.FilterCountry": {
+      "properties": {
+        "cities": {
+          "items": {
+            "$ref": "#/definitions/klook.FilterCity"
+          },
+          "type": "array"
+        },
+        "country_id": {
+          "example": 12,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Japan",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.FilterGroup": {
+      "properties": {
+        "key": {
+          "example": "interest_tag",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/definitions/klook.FilterOption"
+          },
+          "type": "array"
+        },
+        "title": {
+          "example": "Interests",
+          "type": "string"
+        },
+        "type": {
+          "example": "multi_select",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.FilterOption": {
+      "properties": {
+        "children": {
+          "items": {
+            "$ref": "#/definitions/klook.FilterOption"
+          },
+          "type": "array"
+        },
+        "enabled": {
+          "description": "Enabled preserves Klook's per-context enable flag where it publishes one\n(attraction categories); nil means the surface publishes no flag.",
+          "example": true,
+          "type": "boolean"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "key": {
+          "example": "49423",
+          "type": "string"
+        },
+        "show_type": {
+          "description": "ShowType is Klook's display hint (\"normal\", \"others\", ...).",
+          "example": "normal",
+          "type": "string"
+        },
+        "title": {
+          "example": "Go-karting",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.FilterPrice": {
+      "properties": {
+        "currency": {
+          "example": "HK$",
+          "type": "string"
+        },
+        "from": {
+          "example": "0",
+          "type": "string"
+        },
+        "to": {
+          "example": "3000",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.FilterRegion": {
+      "properties": {
+        "countries": {
+          "items": {
+            "$ref": "#/definitions/klook.FilterCountry"
+          },
+          "type": "array"
+        },
+        "region_id": {
+          "example": 1,
+          "type": "integer"
+        },
+        "region_name": {
+          "example": "East Asia",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.HighlightGroup": {
+      "properties": {
+        "activities": {
+          "items": {
+            "$ref": "#/definitions/klook.ActivitySummary"
+          },
+          "type": "array"
+        },
+        "background_color": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "id": {
+          "example": "best_sell",
+          "type": "string"
+        },
+        "name": {
+          "example": "Bestsellers",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.HotGroup": {
+      "properties": {
+        "name": {
+          "example": "Popular Destinations",
+          "type": "string"
+        },
+        "type": {
+          "example": "city",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "$ref": "#/definitions/klook.HotValue"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "klook.HotKeyword": {
+      "properties": {
+        "name": {
+          "example": "jr pass",
+          "type": "string"
+        },
+        "query": {
+          "example": "jr pass",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.HotKeywordTab": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/definitions/klook.HotKeywordTabItem"
+          },
+          "type": "array"
+        },
+        "name": {
+          "example": "search_topics_popular",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.HotKeywordTabItem": {
+      "properties": {
+        "icon_url": {
+          "type": "string"
+        },
+        "id": {
+          "example": 128576,
+          "type": "integer"
+        },
+        "price_text": {
+          "description": "PriceText is Klook's display price string for the item when present.",
+          "example": "HK$ 2",
+          "type": "string"
+        },
+        "sub_title": {
+          "example": "Mainland China",
+          "type": "string"
+        },
+        "title": {
+          "example": "5G eSIM China | China Unicom",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.HotKeywordsResponse": {
+      "properties": {
+        "city_id": {
+          "example": 28,
+          "type": "integer"
+        },
+        "country_id": {
+          "example": 12,
+          "type": "integer"
+        },
+        "hot_words": {
+          "items": {
+            "$ref": "#/definitions/klook.HotKeyword"
+          },
+          "type": "array"
+        },
+        "tabs": {
+          "items": {
+            "$ref": "#/definitions/klook.HotKeywordTab"
+          },
+          "type": "array"
+        },
+        "title": {
+          "example": "Other travelers searched for",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.HotResponse": {
+      "properties": {
+        "categories": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/klook.HotGroup"
+            }
+          ],
+          "description": "Categories is the \"Travel Must-Haves\" navigation group when Klook\nreturns it."
+        },
+        "city_count": {
+          "description": "CityCount is the upstream city_count figure as served (0 on the anonymous read).",
+          "type": "integer"
+        },
+        "groups": {
+          "description": "Groups are Klook's hot items (for example Popular Destinations and\nPopular Activities).",
+          "items": {
+            "$ref": "#/definitions/klook.HotGroup"
+          },
+          "type": "array"
+        },
+        "verticals": {
+          "description": "Verticals is the short vertical menu Klook returns alongside the hot\nlists.",
+          "items": {
+            "$ref": "#/definitions/klook.Vertical"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "klook.HotValue": {
+      "properties": {
+        "business_name": {
+          "description": "BusinessName is the navigation key of a Travel Must-Haves entry\n(for example things_to_do).",
+          "example": "things_to_do",
+          "type": "string"
+        },
+        "country_name": {
+          "description": "CountryName is present on city entries.",
+          "example": "Mainland China",
+          "type": "string"
+        },
+        "favorite": {
+          "type": "boolean"
+        },
+        "hot_state": {
+          "example": "normal",
+          "type": "string"
+        },
+        "id": {
+          "example": 57,
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "instant": {
+          "description": "The remaining fields are the activity-card figures Popular Activities\nentries carry and the location flag of Popular Destinations entries, as\nserved; each is omitted when zero or empty.",
+          "type": "boolean"
+        },
+        "is_current_location": {
+          "type": "boolean"
+        },
+        "market_price": {
+          "type": "integer"
+        },
+        "market_price_text": {
+          "example": "208",
+          "type": "string"
+        },
+        "name": {
+          "example": "Beijing",
+          "type": "string"
+        },
+        "participants": {
+          "type": "integer"
+        },
+        "participants_format": {
+          "example": "9M+ booked",
+          "type": "string"
+        },
+        "score": {
+          "description": "Score is the upstream review score when the entry carries one.",
+          "example": 4.7,
+          "type": "number"
+        },
+        "selling_price": {
+          "type": "integer"
+        },
+        "selling_price_text": {
+          "example": "190",
+          "type": "string"
+        },
+        "seo_url": {
+          "type": "string"
+        },
+        "sold_out": {
+          "type": "boolean"
+        },
+        "start_time": {
+          "example": "2026-11-29 00:00:00",
+          "type": "string"
+        },
+        "type": {
+          "example": "city",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL is the absolute landing link for this entry.",
+          "type": "string"
+        },
+        "video": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "klook.InterestEntry": {
+      "properties": {
+        "city_id": {
+          "example": 28,
+          "type": "integer"
+        },
+        "country_id": {
+          "example": 12,
+          "type": "integer"
+        },
+        "interest_id": {
+          "example": 18068,
+          "type": "integer"
+        },
+        "slug": {
+          "example": "cherry-blossom",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.klook.com/en-US/experiences/list/cherry-blossom/t18068/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.InterestsResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of published interest landing URLs.",
+          "example": 68,
+          "type": "integer"
+        },
+        "interest_count": {
+          "description": "InterestCount is the number of distinct interest ids.",
+          "example": 44,
+          "type": "integer"
+        },
+        "interests": {
+          "items": {
+            "$ref": "#/definitions/klook.InterestEntry"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "klook.NearbyCity": {
+      "properties": {
+        "city_id": {
+          "example": 26383,
+          "type": "integer"
+        },
+        "distance_km": {
+          "description": "DistanceKM is Klook's distance in kilometres for nearby cities; empty for\nhot cities.",
+          "example": "16",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "example": "Kawasaki",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.PlaceEntry": {
+      "properties": {
+        "city_id": {
+          "description": "CityID is the Klook city id (scope city); usable as city_id on /klook/search.",
+          "example": 28,
+          "type": "integer"
+        },
+        "country_id": {
+          "description": "CountryID is the Klook country-directory id (scope country), the id space of /klook/destinations countries.",
+          "example": 1004,
+          "type": "integer"
+        },
+        "last_modified": {
+          "description": "LastModified is the sitemap lastmod date as served.",
+          "example": "2026-03-01",
+          "type": "string"
+        },
+        "slug": {
+          "description": "Slug is the landing-page slug as served.",
+          "example": "tokyo",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL is the absolute landing page.",
+          "example": "https://www.klook.com/en-US/destination/c28-tokyo/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.PlacesResponse": {
+      "properties": {
+        "count": {
+          "example": 3,
+          "type": "integer"
+        },
+        "entries": {
+          "items": {
+            "$ref": "#/definitions/klook.PlaceEntry"
+          },
+          "type": "array"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "per_page": {
+          "example": 100,
+          "type": "integer"
+        },
+        "query": {
+          "example": "tokyo",
+          "type": "string"
+        },
+        "scope": {
+          "example": "city",
+          "type": "string"
+        },
+        "sitemap_total": {
+          "description": "SitemapTotal is the size of the whole inventory before filtering.",
+          "example": 1483,
+          "type": "integer"
+        },
+        "total": {
+          "description": "Total is the number of entries matching the filter.",
+          "example": 3,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "klook.Price": {
+      "properties": {
+        "currency": {
+          "description": "Currency is the upstream ISO currency code when the endpoint returns one\ninstead of a display symbol, e.g. \"HKD\".",
+          "example": "HKD",
+          "type": "string"
+        },
+        "currency_symbol": {
+          "description": "CurrencySymbol is the upstream display symbol, e.g. \"HK$\".",
+          "example": "HK$",
+          "type": "string"
+        },
+        "discount_text": {
+          "description": "DiscountText is the upstream savings label when present.",
+          "type": "string"
+        },
+        "from_price": {
+          "description": "FromPrice is the upstream \"from\" price string when present.",
+          "type": "string"
+        },
+        "original_price": {
+          "description": "OriginalPrice is the struck-through market price string when present.",
+          "type": "string"
+        },
+        "sale_price": {
+          "description": "SalePrice is the current selling price string, e.g. \"HK$ 552\".",
+          "example": "HK$ 552",
+          "type": "string"
+        },
+        "to_price": {
+          "description": "ToPrice is the upper end of the price range across packages (activity card only).",
+          "example": "2818",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.PromoTag": {
+      "properties": {
+        "tag_key": {
+          "example": "rate_plan:290531:d:40",
+          "type": "string"
+        },
+        "tag_text": {
+          "example": "40% off",
+          "type": "string"
+        },
+        "text": {
+          "example": "Sale",
+          "type": "string"
+        },
+        "type": {
+          "example": "vertical_promo_tag",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.RecommendationCategory": {
+      "properties": {
+        "activities": {
+          "items": {
+            "$ref": "#/definitions/klook.ActivitySummary"
+          },
+          "type": "array"
+        },
+        "background_color": {
+          "description": "BackgroundColor is Klook's display tint for the section header.",
+          "example": "#E3F9FA",
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "see_more_url": {
+          "description": "SeeMoreURL is the absolute link to the full category listing.",
+          "type": "string"
+        },
+        "title": {
+          "example": "Food tours",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.RecommendationsResponse": {
+      "properties": {
+        "button_text": {
+          "example": "Explore all experiences",
+          "type": "string"
+        },
+        "button_url": {
+          "type": "string"
+        },
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/klook.RecommendationCategory"
+          },
+          "type": "array"
+        },
+        "city_id": {
+          "example": 28,
+          "type": "integer"
+        },
+        "count": {
+          "example": 3,
+          "type": "integer"
+        },
+        "title": {
+          "example": "Unmissable experiences",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.Review": {
+      "properties": {
+        "activity_title": {
+          "example": "TOKYO SKYTREE® Ticket",
+          "type": "string"
+        },
+        "activity_url": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "review_id": {
+          "example": 6326765,
+          "type": "integer"
+        },
+        "score": {
+          "example": 5,
+          "type": "integer"
+        },
+        "time": {
+          "example": "2019-07-07T11:10:30Z",
+          "type": "string"
+        },
+        "user_name": {
+          "description": "UserName is the reviewer display name exactly as Klook serves it (masked\nupstream, for example \"Hannah ***\", or the placeholder \"Klook User\").",
+          "example": "Klook User",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.ReviewsResponse": {
+      "properties": {
+        "city_id": {
+          "example": 28,
+          "type": "integer"
+        },
+        "count": {
+          "example": 5,
+          "type": "integer"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/klook.Review"
+          },
+          "type": "array"
+        },
+        "vertical": {
+          "example": "experiences",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.SearchFiltersResponse": {
+      "properties": {
+        "available_dates": {
+          "description": "AvailableDates are the participation dates Klook currently offers for\nthis context (ISO-8601). Empty when the vertical does not publish them.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "category_id": {
+          "example": 3,
+          "type": "integer"
+        },
+        "city_id": {
+          "example": 28,
+          "type": "integer"
+        },
+        "destination": {
+          "example": "Tokyo",
+          "type": "string"
+        },
+        "destinations": {
+          "description": "Destinations is Klook's destination tree for this context. Empty for the\nexperiences vertical, which publishes it on the search response instead;\nuse /klook/destinations there.",
+          "items": {
+            "$ref": "#/definitions/klook.FilterRegion"
+          },
+          "type": "array"
+        },
+        "filters": {
+          "description": "Filters are the published filter groups with their complete value spaces\n(categories, interests, guided language, duration, services, popular\ndestinations). Feed an option key back into the matching search parameter.",
+          "items": {
+            "$ref": "#/definitions/klook.FilterGroup"
+          },
+          "type": "array"
+        },
+        "price": {
+          "$ref": "#/definitions/klook.FilterPrice"
+        },
+        "sort_options": {
+          "example": [
+            "recommended",
+            "bestselling",
+            "top_rated",
+            "price_low_to_high",
+            "newest"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "vertical": {
+          "example": "attractions",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.SearchResponse": {
+      "properties": {
+        "activities": {
+          "items": {
+            "$ref": "#/definitions/klook.ActivitySummary"
+          },
+          "type": "array"
+        },
+        "category_id": {
+          "example": 9,
+          "type": "integer"
+        },
+        "city_id": {
+          "example": 28,
+          "type": "integer"
+        },
+        "count": {
+          "example": 20,
+          "type": "integer"
+        },
+        "destination": {
+          "example": "Tokyo",
+          "type": "string"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "per_page": {
+          "example": 20,
+          "type": "integer"
+        },
+        "query": {
+          "example": "universal studios",
+          "type": "string"
+        },
+        "sort": {
+          "example": "recommended",
+          "type": "string"
+        },
+        "total": {
+          "example": 1710,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "klook.SuggestActivity": {
+      "properties": {
+        "activity_id": {
+          "example": 93901,
+          "type": "integer"
+        },
+        "booked": {
+          "example": "300K+ booked",
+          "type": "string"
+        },
+        "category_id": {
+          "example": 2,
+          "type": "integer"
+        },
+        "category_name": {
+          "type": "string"
+        },
+        "city_id": {
+          "description": "CityID/CityName/ImageURL are populated by both autocompletes (the\nexperiences read serves them as city_id, city_name and image_url_host).",
+          "example": 28,
+          "type": "integer"
+        },
+        "city_name": {
+          "example": "Tokyo",
+          "type": "string"
+        },
+        "country_id": {
+          "type": "integer"
+        },
+        "country_name": {
+          "type": "string"
+        },
+        "currency": {
+          "example": "HKD",
+          "type": "string"
+        },
+        "discount_percent": {
+          "type": "integer"
+        },
+        "from_price": {
+          "type": "string"
+        },
+        "hot_state": {
+          "type": "string"
+        },
+        "image_alt": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "leaf_category_id": {
+          "type": "integer"
+        },
+        "leaf_category_name": {
+          "type": "string"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "market_price": {
+          "type": "string"
+        },
+        "min_trip": {
+          "type": "integer"
+        },
+        "participant_count": {
+          "type": "integer"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "rating": {
+          "example": 4.8,
+          "type": "number"
+        },
+        "review_count": {
+          "type": "integer"
+        },
+        "sell_price": {
+          "type": "string"
+        },
+        "seo_description": {
+          "type": "string"
+        },
+        "sold_out": {
+          "type": "boolean"
+        },
+        "start_time": {
+          "type": "string"
+        },
+        "subtitle": {
+          "description": "Subtitle shown on experience autocomplete cards when present. The\nattractions autocomplete does not include this field.",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "example": "Mt. Fuji day trip from Tokyo",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "video_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.SuggestCity": {
+      "properties": {
+        "banner_path": {
+          "type": "string"
+        },
+        "city_id": {
+          "example": 28,
+          "type": "integer"
+        },
+        "country_id": {
+          "example": 12,
+          "type": "integer"
+        },
+        "country_name": {
+          "example": "Japan",
+          "type": "string"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "image_path": {
+          "type": "string"
+        },
+        "keyword_level": {
+          "type": "integer"
+        },
+        "name": {
+          "example": "Tokyo",
+          "type": "string"
+        },
+        "slug": {
+          "description": "Slug, ImagePath, BannerPath, KeywordLevel and Disabled are the remaining\ncity fields the experiences autocomplete serves; the image values are\nthe relative image paths as served.",
+          "example": "tokyo",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.klook.com/en-US/destination/c28-tokyo/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.SuggestCountry": {
+      "properties": {
+        "country_id": {
+          "example": 12,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Japan",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.klook.com/en-US/experiences/coureg/12-japan/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.SuggestResponse": {
+      "properties": {
+        "activities": {
+          "items": {
+            "$ref": "#/definitions/klook.SuggestActivity"
+          },
+          "type": "array"
+        },
+        "cities": {
+          "items": {
+            "$ref": "#/definitions/klook.SuggestCity"
+          },
+          "type": "array"
+        },
+        "countries": {
+          "items": {
+            "$ref": "#/definitions/klook.SuggestCountry"
+          },
+          "type": "array"
+        },
+        "query": {
+          "example": "tokyo",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.UnifiedSearchResponse": {
+      "properties": {
+        "activity_count": {
+          "description": "ActivityCount is Klook's reported total matching activities.",
+          "example": 9930,
+          "type": "integer"
+        },
+        "query": {
+          "example": "tokyo",
+          "type": "string"
+        },
+        "suggestions": {
+          "items": {
+            "$ref": "#/definitions/klook.UnifiedSuggestion"
+          },
+          "type": "array"
+        },
+        "total_count": {
+          "description": "TotalCount is the number of returned suggestions.",
+          "example": 14,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "klook.UnifiedSuggestion": {
+      "properties": {
+        "icon_url": {
+          "type": "string"
+        },
+        "id": {
+          "description": "ID is the upstream id (a city id for destinations, an activity id for\nactivities, an opaque id for keyword suggestions).",
+          "example": 28,
+          "type": "integer"
+        },
+        "is_vertical": {
+          "example": true,
+          "type": "boolean"
+        },
+        "score": {
+          "type": "number"
+        },
+        "sub_title": {
+          "example": "Japan",
+          "type": "string"
+        },
+        "title": {
+          "example": "Tokyo",
+          "type": "string"
+        },
+        "type": {
+          "description": "Type is the normalized suggestion kind: destination, keyword,\nvertical_service, activity, or other.",
+          "example": "destination",
+          "type": "string"
+        },
+        "upstream_type": {
+          "description": "UpstreamType is Klook's raw suggestion type code (1001 destination,\n1004 keyword, 1008 vertical service, 100 activity).",
+          "example": 1001,
+          "type": "integer"
+        },
+        "url": {
+          "description": "URL is the suggestion landing link, normalized to an absolute\nwww.klook.com URL. Vertical-service entries may carry Klook's own\ntemplate placeholders such as {dest_city_id}; they are served as-is.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.Vertical": {
+      "properties": {
+        "children": {
+          "description": "Children are nested entries (for example Attractions & Shows, Tours &\nSightseeing under Things to do).",
+          "items": {
+            "$ref": "#/definitions/klook.Vertical"
+          },
+          "type": "array"
+        },
+        "icon_url": {
+          "description": "IconURL is Klook's icon key or absolute URL when it supplies one.",
+          "example": "nav-things-to-do",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name is the display label, e.g. \"Things to do\".",
+          "example": "Things to do",
+          "type": "string"
+        },
+        "type": {
+          "description": "Type is Klook's own vertical/template key, e.g. \"things_to_do\".",
+          "example": "things_to_do",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL is the absolute listing/search link for this vertical.",
+          "example": "https://www.klook.com/en-US/search/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "klook.VerticalsResponse": {
+      "properties": {
+        "count": {
+          "example": 5,
+          "type": "integer"
+        },
+        "verticals": {
+          "items": {
+            "$ref": "#/definitions/klook.Vertical"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/klook/activities/{activity_id}": {
+      "get": {
+        "description": "Returns the public card-level record for one Klook activity: title, destination, price, rating, review count, image, coordinates and tags. Use an activity_id from /klook/search. This is Klook's card surface; the full detail page payload is behind Klook's bot defense and is not served.",
+        "operationId": "klook-activity",
+        "parameters": [
+          {
+            "description": "Klook activity id from /klook/search",
+            "in": "path",
+            "name": "activity_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 4099
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/klook.ActivityResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Klook activity card",
+        "tags": [
+          "klook"
+        ]
+      }
+    },
+    "/klook/attractions/categories": {
+      "get": {
+        "description": "Returns Klook's attractions-vertical category set: the flat list of attraction categories with ids, names and listing URLs, plus the vertical's root category (\"Attraction tickets\"). Use a category_id with /klook/attractions/search to narrow listings; this list is the authoritative value space for that parameter.",
+        "operationId": "klook-attractions-categories",
+        "parameters": [
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/klook.AttractionsCategoriesResponse"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Klook attraction categories",
+        "tags": [
+          "klook"
+        ]
+      }
+    },
+    "/klook/attractions/destinations": {
+      "get": {
+        "description": "Returns Klook's attractions destination-discovery surface: the hot attractions countries with their top activity cards (always), the hot cities for a country (when country_id is supplied), and the cities near a destination city (when city_id is supplied). Note the two country id spaces: the response's countries[].country_id uses Klook's activity-country ids (Japan is 1012), while the country_id parameter uses the destination-country ids from /klook/destinations (Japan is 12) because that is what Klook's hot-city read accepts. Nearby cities carry their upstream distance in kilometres; hot cities do not. Empty hot-city or nearby-city lists are valid answers.",
+        "operationId": "klook-attractions-destinations",
+        "parameters": [
+          {
+            "description": "Klook city id; adds nearby cities and scopes the hot-city list",
+            "in": "query",
+            "name": "city_id",
+            "type": "integer",
+            "x-example": 28
+          },
+          {
+            "description": "Klook destination-country id from /klook/destinations; adds the hot-city list",
+            "in": "query",
+            "name": "country_id",
+            "type": "integer",
+            "x-example": 12
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/klook.AttractionsDestinationsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover Klook attractions destinations",
+        "tags": [
+          "klook"
+        ]
+      }
+    },
+    "/klook/attractions/highlights": {
+      "get": {
+        "description": "Returns Klook's curated attraction highlight sections (Bestsellers, Book for today or tomorrow, New experiences, deals, date ideas, great for kids) for a city or a country, each with its top activity cards, plus the section-list button text and URL. A scope is required: type defaults to city when city_id is supplied and country otherwise, and the id must match the requested type. Unscoped highlights are rejected upstream.",
+        "operationId": "klook-attractions-highlights",
+        "parameters": [
+          {
+            "description": "Klook city id; required when type is city",
+            "in": "query",
+            "name": "city_id",
+            "type": "integer",
+            "x-example": 28
+          },
+          {
+            "description": "Klook country id; required when type is country",
+            "in": "query",
+            "name": "country_id",
+            "type": "integer",
+            "x-example": 12
+          },
+          {
+            "default": "city",
+            "description": "Highlight scope",
+            "enum": [
+              "city",
+              "country"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/klook.AttractionsHighlightsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List curated Klook attraction highlight sections",
+        "tags": [
+          "klook"
+        ]
+      }
+    },
+    "/klook/attractions/search": {
+      "get": {
+        "description": "Returns one page of Klook's attractions-vertical listings (theme parks, museums, observation decks and the rest of the attraction-ticket catalogue) for an optional destination city and/or attraction category. Use city_id from /klook/destinations and category_id from /klook/attractions/categories; with neither it returns Klook's global attractions listing. Unlike /klook/search this reads Klook's dedicated attractions catalogue, which is a separate inventory from the general experiences search. sort reorders the same result set, page is 1-based, and prices are display strings in the response currency. Klook caps the reported total at 10000 for broad queries.",
+        "operationId": "klook-attractions-search",
+        "parameters": [
+          {
+            "description": "Klook city id from /klook/destinations; omit to browse globally",
+            "in": "query",
+            "name": "city_id",
+            "type": "integer",
+            "x-example": 28
+          },
+          {
+            "description": "Klook attraction category id from /klook/attractions/categories",
+            "in": "query",
+            "name": "category_id",
+            "type": "integer",
+            "x-example": 3
+          },
+          {
+            "default": "recommended",
+            "description": "Result ordering",
+            "enum": [
+              "recommended",
+              "bestselling",
+              "top_rated",
+              "price_low_to_high",
+              "newest"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Minimum price in the response currency; requires price_max",
+            "in": "query",
+            "name": "price_min",
+            "type": "integer",
+            "x-example": 0
+          },
+          {
+            "description": "Maximum price in the response currency; requires price_min",
+            "in": "query",
+            "name": "price_max",
+            "type": "integer",
+            "x-example": 300
+          },
+          {
+            "description": "Guided-language tag id, e.g. 3029 (English guided)",
+            "in": "query",
+            "name": "service_lang_tag",
+            "type": "integer",
+            "x-example": 3029
+          },
+          {
+            "description": "Duration tag id, e.g. 7959 (0-3 hours)",
+            "in": "query",
+            "name": "duration_tag",
+            "type": "integer",
+            "x-example": 7959
+          },
+          {
+            "description": "Other-filter tag id, e.g. 3013 (Free cancellation)",
+            "in": "query",
+            "name": "other_filters_tag",
+            "type": "integer",
+            "x-example": 3013
+          },
+          {
+            "default": 1,
+            "description": "1-based result page",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "default": 20,
+            "description": "Results per page, 1-50",
+            "in": "query",
+            "name": "per_page",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/klook.AttractionsSearchResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Klook attractions by destination or category",
+        "tags": [
+          "klook"
+        ]
+      }
+    },
+    "/klook/attractions/suggest": {
+      "get": {
+        "description": "Returns Klook attractions-vertical autocomplete matches for a partial query: matching attraction tickets with ids, city ids, images and URLs, plus matching destination cities and countries. Use a returned activity_id with /klook/activities/{activity_id} or its city_id with /klook/attractions/search.",
+        "operationId": "klook-attractions-suggest",
+        "parameters": [
+          {
+            "description": "Text to complete, 2-80 characters",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "hong"
+          },
+          {
+            "default": 10,
+            "description": "Maximum activities to return, 1-20",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 10
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/klook.SuggestResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Autocomplete Klook attractions, cities and countries",
+        "tags": [
+          "klook"
+        ]
+      }
+    },
+    "/klook/categories": {
+      "get": {
+        "description": "Returns Klook's complete filterable activity category tree with ids, names and listing URLs. Use a category_id with /klook/search to narrow results; the tree is the authoritative value space for that parameter.",
+        "operationId": "klook-categories",
+        "parameters": [
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/klook.CategoriesResponse"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Klook activity categories",
+        "tags": [
+          "klook"
+        ]
+      }
+    },
+    "/klook/cities": {
+      "get": {
+        "description": "Returns Klook's complete destination inventory from its own en-US city or country sitemap: 1,400+ cities with the city id /klook/search accepts as city_id, or the 77 countries that have a landing page, with the country-directory id used by /klook/destinations. Each entry carries the id, the landing-page slug, the absolute destination URL and the sitemap lastmod date. scope selects city (default) or country, query filters by a case-insensitive slug substring or an exact id, and page and per_page page the filtered list (up to 500 per page). Use this when the curated /klook/destinations guide does not list a city; a page past the end returns an empty entries list.",
+        "operationId": "klook-cities",
+        "parameters": [
+          {
+            "default": "city",
+            "description": "Inventory to list",
+            "enum": [
+              "city",
+              "country"
+            ],
+            "in": "query",
+            "name": "scope",
+            "type": "string"
+          },
+          {
+            "description": "Case-insensitive slug substring or exact id; at most 80 characters",
+            "in": "query",
+            "name": "query",
+            "type": "string",
+            "x-example": "tokyo"
+          },
+          {
+            "default": 1,
+            "description": "1-based page of the filtered inventory",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "default": 100,
+            "description": "Entries per page, 1-500",
+            "in": "query",
+            "name": "per_page",
+            "type": "integer",
+            "x-example": 100
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/klook.PlacesResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List every Klook city or country destination",
+        "tags": [
+          "klook"
+        ]
+      }
+    },
+    "/klook/destinations": {
+      "get": {
+        "description": "Returns Klook's bookable country list and its destination-guide tree: the popular areas and the full country groups with their leaf cities, with city ids and listing URLs. Use a city_id with /klook/search to browse that destination.",
+        "operationId": "klook-destinations",
+        "parameters": [
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/klook.DestinationsResponse"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Klook countries and destination areas",
+        "tags": [
+          "klook"
+        ]
+      }
+    },
+    "/klook/hot": {
+      "get": {
+        "description": "Returns Klook's curated hot lists: named groups of popular destinations and popular activities, the Travel Must-Haves category group, and the short vertical menu published alongside them. Destination entries carry a city id and country name plus a landing link; use a city entry's id with /klook/search or /klook/destinations. Activity entries carry the activity id and display name. An empty hot list is a valid answer, not an error.",
+        "operationId": "klook-hot",
+        "parameters": [
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/klook.HotResponse"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Klook hot destinations and activities",
+        "tags": [
+          "klook"
+        ]
+      }
+    },
+    "/klook/interests": {
+      "get": {
+        "description": "Returns Klook's published interest-topic landing pages, read from its en-US interest sitemap. Each entry carries the interest id, the landing-page slug, the optional city id or country id the page is scoped to, and the absolute landing URL. The same interest id appears more than once: once unscoped, and again scoped to a country or a city, because each is a separately published landing page. Use an interest id as the interest_tag value with /klook/search (browse only, not with query); the context-scoped interest options for a specific destination are published by /klook/search/filters.",
+        "operationId": "klook-interests",
+        "parameters": [
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/klook.InterestsResponse"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Klook interest topics",
+        "tags": [
+          "klook"
+        ]
+      }
+    },
+    "/klook/recommendations": {
+      "get": {
+        "description": "Returns Klook's curated \"unmissable experiences\" sections for a destination (or its default global selection): named category sections with their activity cards, plus the call-to-action button. Use city_id from /klook/destinations or /klook/suggest to scope the sections; use /klook/search or /klook/attractions/search for a full result page instead.",
+        "operationId": "klook-recommendations",
+        "parameters": [
+          {
+            "description": "Klook city id to scope the curated sections to",
+            "in": "query",
+            "name": "city_id",
+            "type": "integer",
+            "x-example": 28
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/klook.RecommendationsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Klook curated category recommendations",
+        "tags": [
+          "klook"
+        ]
+      }
+    },
+    "/klook/reviews": {
+      "get": {
+        "description": "Returns recent review cards from Klook's city-level review feed for one product vertical: the reviewer display name as Klook serves it (usually masked), the reviewed activity title and URL, the review score, the review text and its timestamp. Vertical experiences (the default) reads Klook's experiences review feed and attractions reads its attractions review feed; the two feeds are separate inventories. Use a city_id from /klook/destinations.",
+        "operationId": "klook-reviews",
+        "parameters": [
+          {
+            "description": "Klook city id from /klook/destinations",
+            "in": "query",
+            "name": "city_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 28
+          },
+          {
+            "default": "experiences",
+            "description": "Review feed to read",
+            "enum": [
+              "experiences",
+              "attractions"
+            ],
+            "in": "query",
+            "name": "vertical",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/klook.ReviewsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List recent Klook reviews for a city",
+        "tags": [
+          "klook"
+        ]
+      }
+    },
+    "/klook/search": {
+      "get": {
+        "description": "Returns Klook activity search results for a free-text query, a destination city, or a category. A free-text query runs Klook keyword search against its en-US catalogue and can be combined with city_id and category_id; without a query the request browses a destination or category listing instead. Use city_id from /klook/destinations (or a city from /klook/suggest) and category_id from /klook/categories; the tag filters (interest_tag, service_lang_tag, duration_tag, other_filters_tag) take ids from /klook/search/filters, and interest_tag is browse-only. sort reorders the same result set. A query with no matches returns an empty activities list, Klook caps the reported total at 10000 for broad queries, and prices are display strings in the response currency.",
+        "operationId": "klook-search",
+        "parameters": [
+          {
+            "description": "Free-text activity search. At least one of query, city_id or category_id is required.",
+            "in": "query",
+            "name": "query",
+            "type": "string",
+            "x-example": "universal studios"
+          },
+          {
+            "description": "Klook city id from /klook/destinations or /klook/suggest",
+            "in": "query",
+            "name": "city_id",
+            "type": "integer",
+            "x-example": 28
+          },
+          {
+            "description": "Klook category id from /klook/categories",
+            "in": "query",
+            "name": "category_id",
+            "type": "integer",
+            "x-example": 9
+          },
+          {
+            "default": "recommended",
+            "description": "Result ordering",
+            "enum": [
+              "recommended",
+              "bestselling",
+              "top_rated",
+              "price_low_to_high",
+              "newest"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Minimum price in the response currency; requires price_max",
+            "in": "query",
+            "name": "price_min",
+            "type": "integer",
+            "x-example": 0
+          },
+          {
+            "description": "Maximum price in the response currency; requires price_min",
+            "in": "query",
+            "name": "price_max",
+            "type": "integer",
+            "x-example": 500
+          },
+          {
+            "description": "Interest/topic id from /klook/search/filters; browse only, not with query",
+            "in": "query",
+            "name": "interest_tag",
+            "type": "integer",
+            "x-example": 49423
+          },
+          {
+            "description": "Guided-language id from /klook/search/filters",
+            "in": "query",
+            "name": "service_lang_tag",
+            "type": "integer",
+            "x-example": 3029
+          },
+          {
+            "description": "Duration-bucket id from /klook/search/filters",
+            "in": "query",
+            "name": "duration_tag",
+            "type": "integer",
+            "x-example": 7959
+          },
+          {
+            "description": "Service/feature id from /klook/search/filters",
+            "in": "query",
+            "name": "other_filters_tag",
+            "type": "integer",
+            "x-example": 3013
+          },
+          {
+            "default": 1,
+            "description": "1-based result page",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "default": 20,
+            "description": "Results per page, 1-50",
+            "in": "query",
+            "name": "per_page",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/klook.SearchResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Klook travel activities",
+        "tags": [
+          "klook"
+        ]
+      }
+    },
+    "/klook/search/filters": {
+      "get": {
+        "description": "Returns the filter metadata Klook publishes for a search context: the category tree, price bounds, the bookable dates, the destination tree and the accepted sort values. vertical selects the product vertical. experiences (the default) returns the activity category tree, the price slider bounds, the accepted sort values and the resolved destination, but no destination tree and no enumerated dates: use /klook/destinations for the experiences destination tree and /klook/search for the date-range input. attractions returns the attraction category tree with Klook's own enabled flags, the attraction price bounds, the exact bookable start dates and the region -> country -> city destination tree. Use a returned category id with /klook/search (experiences) or /klook/attractions/search (attractions), and a returned city id with either listing.",
+        "operationId": "klook-search-filters",
+        "parameters": [
+          {
+            "default": "experiences",
+            "description": "Product vertical whose filters to return",
+            "enum": [
+              "experiences",
+              "attractions"
+            ],
+            "in": "query",
+            "name": "vertical",
+            "type": "string"
+          },
+          {
+            "description": "Klook city id from /klook/destinations to scope the metadata",
+            "in": "query",
+            "name": "city_id",
+            "type": "integer",
+            "x-example": 28
+          },
+          {
+            "description": "Category id from /klook/categories (experiences) or /klook/attractions/categories (attractions) to scope the metadata",
+            "in": "query",
+            "name": "category_id",
+            "type": "integer",
+            "x-example": 3
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/klook.SearchFiltersResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Klook search filter metadata",
+        "tags": [
+          "klook"
+        ]
+      }
+    },
+    "/klook/search/hot-keywords": {
+      "get": {
+        "description": "Returns the hot search keywords Klook publishes for a search context, together with its curated topic tabs. Without country_id it reads the start-page set, scoped to city_id when one is supplied and unscoped otherwise; with country_id it reads that destination country's page instead and city_id is ignored. hot_words entries carry the keyword text, the exact query Klook records for it and a landing url when Klook publishes one (some hot words have no link). tabs are named lists of curated items (a raw tab key such as search_topics_popular, or Klook's display name for the curated tab that has no raw key), and each item carries its title, subtitle, icon, landing url and display price when present. An empty hot_words list is a valid answer, not an error.",
+        "operationId": "klook-search-hot-keywords",
+        "parameters": [
+          {
+            "description": "Klook city id from /klook/destinations or /klook/suggest to scope the start-page hot words; ignored when country_id is set",
+            "in": "query",
+            "name": "city_id",
+            "type": "integer",
+            "x-example": 28
+          },
+          {
+            "description": "Klook country id from /klook/destinations to read the destination-page hot words instead of the start-page set",
+            "in": "query",
+            "name": "country_id",
+            "type": "integer",
+            "x-example": 12
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/klook.HotKeywordsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Klook hot search keywords and topic tabs",
+        "tags": [
+          "klook"
+        ]
+      }
+    },
+    "/klook/search/unified": {
+      "get": {
+        "description": "Returns Klook's platform search-box suggestions for a partial query: destination cities, keyword suggestions, vertical-service shortcuts (airport transfers, hotels, rail passes and similar) and matching activities in one list. Each suggestion carries a normalized type (destination, keyword, vertical_service, activity or other), Klook's raw upstream type code in upstream_type, and an absolute landing url. Vertical-service entries can carry Klook's own template placeholders such as {dest_city_id} in their url; they are served as-is, so substitute a real id only if you know that vertical's own parameter shape. A query with no matches returns an empty suggestions list. Use a destination suggestion's id with /klook/search (city_id), or an activity suggestion's id with /klook/activities/{activity_id}.",
+        "operationId": "klook-search-unified",
+        "parameters": [
+          {
+            "description": "Partial text to suggest for, 1-80 characters",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "tokyo"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/klook.UnifiedSearchResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Klook across product verticals",
+        "tags": [
+          "klook"
+        ]
+      }
+    },
+    "/klook/suggest": {
+      "get": {
+        "description": "Returns Klook autocomplete matches for a partial query: matching activities, destination cities with city ids, and countries. Use a returned city_id with /klook/search, or an activity_id with /klook/activities/{activity_id}.",
+        "operationId": "klook-suggest",
+        "parameters": [
+          {
+            "description": "Text to complete, 2-80 characters",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "tokyo"
+          },
+          {
+            "default": 10,
+            "description": "Maximum activities to return, 1-20",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 10
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/klook.SuggestResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Autocomplete Klook activities, cities and countries",
+        "tags": [
+          "klook"
+        ]
+      }
+    },
+    "/klook/verticals": {
+      "get": {
+        "description": "Returns Klook's navigation vertical menu: the top-level product verticals (Things to do, WiFi & SIM Card, Transportation, Train Tickets & Passes, Food & Dining) with every child entry nested. Each entry carries Klook's own type/template key, display label, icon key and absolute listing link. Use the menu to discover which product families Klook currently sells; the things_to_do children are the template_id value space the search page accepts.",
+        "operationId": "klook-verticals",
+        "parameters": [
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/klook.VerticalsResponse"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Klook product verticals",
+        "tags": [
+          "klook"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "klook"
+    }
+  ]
+}

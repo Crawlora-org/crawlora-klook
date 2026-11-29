@@ -1,0 +1,991 @@
+{
+  "platform": "klook",
+  "operationCount": 19,
+  "operationIds": [
+    "klook-activity",
+    "klook-attractions-categories",
+    "klook-attractions-destinations",
+    "klook-attractions-highlights",
+    "klook-attractions-search",
+    "klook-attractions-suggest",
+    "klook-categories",
+    "klook-cities",
+    "klook-destinations",
+    "klook-hot",
+    "klook-interests",
+    "klook-recommendations",
+    "klook-reviews",
+    "klook-search",
+    "klook-search-filters",
+    "klook-search-hot-keywords",
+    "klook-search-unified",
+    "klook-suggest",
+    "klook-verticals"
+  ],
+  "methods": {
+    "activity": "klook-activity",
+    "attractions_categories": "klook-attractions-categories",
+    "attractions_destinations": "klook-attractions-destinations",
+    "attractions_highlights": "klook-attractions-highlights",
+    "attractions_search": "klook-attractions-search",
+    "attractions_suggest": "klook-attractions-suggest",
+    "categories": "klook-categories",
+    "cities": "klook-cities",
+    "destinations": "klook-destinations",
+    "hot": "klook-hot",
+    "interests": "klook-interests",
+    "recommendations": "klook-recommendations",
+    "reviews": "klook-reviews",
+    "search": "klook-search",
+    "search_filters": "klook-search-filters",
+    "search_hot_keywords": "klook-search-hot-keywords",
+    "search_unified": "klook-search-unified",
+    "suggest": "klook-suggest",
+    "verticals": "klook-verticals"
+  },
+  "operations": {
+    "klook-activity": {
+      "id": "klook-activity",
+      "method": "GET",
+      "path": "/klook/activities/{activity_id}",
+      "pathParams": [
+        "activity_id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Klook activity id from /klook/search",
+          "in": "path",
+          "name": "activity_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 4099
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "klook-attractions-categories": {
+      "id": "klook-attractions-categories",
+      "method": "GET",
+      "path": "/klook/attractions/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "klook-attractions-destinations": {
+      "id": "klook-attractions-destinations",
+      "method": "GET",
+      "path": "/klook/attractions/destinations",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "city_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "country_id",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Klook city id; adds nearby cities and scopes the hot-city list",
+          "in": "query",
+          "name": "city_id",
+          "type": "integer",
+          "x-example": 28
+        },
+        {
+          "description": "Klook destination-country id from /klook/destinations; adds the hot-city list",
+          "in": "query",
+          "name": "country_id",
+          "type": "integer",
+          "x-example": 12
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "klook-attractions-highlights": {
+      "id": "klook-attractions-highlights",
+      "method": "GET",
+      "path": "/klook/attractions/highlights",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "city_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "country_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "city",
+            "country"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Klook city id; required when type is city",
+          "in": "query",
+          "name": "city_id",
+          "type": "integer",
+          "x-example": 28
+        },
+        {
+          "description": "Klook country id; required when type is country",
+          "in": "query",
+          "name": "country_id",
+          "type": "integer",
+          "x-example": 12
+        },
+        {
+          "default": "city",
+          "description": "Highlight scope",
+          "enum": [
+            "city",
+            "country"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "klook-attractions-search": {
+      "id": "klook-attractions-search",
+      "method": "GET",
+      "path": "/klook/attractions/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "city_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "category_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "recommended",
+            "bestselling",
+            "top_rated",
+            "price_low_to_high",
+            "newest"
+          ]
+        },
+        {
+          "name": "price_min",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "price_max",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "service_lang_tag",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "duration_tag",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "other_filters_tag",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Klook city id from /klook/destinations; omit to browse globally",
+          "in": "query",
+          "name": "city_id",
+          "type": "integer",
+          "x-example": 28
+        },
+        {
+          "description": "Klook attraction category id from /klook/attractions/categories",
+          "in": "query",
+          "name": "category_id",
+          "type": "integer",
+          "x-example": 3
+        },
+        {
+          "default": "recommended",
+          "description": "Result ordering",
+          "enum": [
+            "recommended",
+            "bestselling",
+            "top_rated",
+            "price_low_to_high",
+            "newest"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Minimum price in the response currency; requires price_max",
+          "in": "query",
+          "name": "price_min",
+          "type": "integer",
+          "x-example": 0
+        },
+        {
+          "description": "Maximum price in the response currency; requires price_min",
+          "in": "query",
+          "name": "price_max",
+          "type": "integer",
+          "x-example": 300
+        },
+        {
+          "description": "Guided-language tag id, e.g. 3029 (English guided)",
+          "in": "query",
+          "name": "service_lang_tag",
+          "type": "integer",
+          "x-example": 3029
+        },
+        {
+          "description": "Duration tag id, e.g. 7959 (0-3 hours)",
+          "in": "query",
+          "name": "duration_tag",
+          "type": "integer",
+          "x-example": 7959
+        },
+        {
+          "description": "Other-filter tag id, e.g. 3013 (Free cancellation)",
+          "in": "query",
+          "name": "other_filters_tag",
+          "type": "integer",
+          "x-example": 3013
+        },
+        {
+          "default": 1,
+          "description": "1-based result page",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "default": 20,
+          "description": "Results per page, 1-50",
+          "in": "query",
+          "name": "per_page",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "klook-attractions-suggest": {
+      "id": "klook-attractions-suggest",
+      "method": "GET",
+      "path": "/klook/attractions/suggest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Text to complete, 2-80 characters",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "hong"
+        },
+        {
+          "default": 10,
+          "description": "Maximum activities to return, 1-20",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 10
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "klook-categories": {
+      "id": "klook-categories",
+      "method": "GET",
+      "path": "/klook/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "klook-cities": {
+      "id": "klook-cities",
+      "method": "GET",
+      "path": "/klook/cities",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "scope",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "city",
+            "country"
+          ]
+        },
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "city",
+          "description": "Inventory to list",
+          "enum": [
+            "city",
+            "country"
+          ],
+          "in": "query",
+          "name": "scope",
+          "type": "string"
+        },
+        {
+          "description": "Case-insensitive slug substring or exact id; at most 80 characters",
+          "in": "query",
+          "name": "query",
+          "type": "string",
+          "x-example": "tokyo"
+        },
+        {
+          "default": 1,
+          "description": "1-based page of the filtered inventory",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "default": 100,
+          "description": "Entries per page, 1-500",
+          "in": "query",
+          "name": "per_page",
+          "type": "integer",
+          "x-example": 100
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "klook-destinations": {
+      "id": "klook-destinations",
+      "method": "GET",
+      "path": "/klook/destinations",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "klook-hot": {
+      "id": "klook-hot",
+      "method": "GET",
+      "path": "/klook/hot",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "klook-interests": {
+      "id": "klook-interests",
+      "method": "GET",
+      "path": "/klook/interests",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "klook-recommendations": {
+      "id": "klook-recommendations",
+      "method": "GET",
+      "path": "/klook/recommendations",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "city_id",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Klook city id to scope the curated sections to",
+          "in": "query",
+          "name": "city_id",
+          "type": "integer",
+          "x-example": 28
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "klook-reviews": {
+      "id": "klook-reviews",
+      "method": "GET",
+      "path": "/klook/reviews",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "city_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "vertical",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "experiences",
+            "attractions"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Klook city id from /klook/destinations",
+          "in": "query",
+          "name": "city_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 28
+        },
+        {
+          "default": "experiences",
+          "description": "Review feed to read",
+          "enum": [
+            "experiences",
+            "attractions"
+          ],
+          "in": "query",
+          "name": "vertical",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "klook-search": {
+      "id": "klook-search",
+      "method": "GET",
+      "path": "/klook/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "city_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "category_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "recommended",
+            "bestselling",
+            "top_rated",
+            "price_low_to_high",
+            "newest"
+          ]
+        },
+        {
+          "name": "price_min",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "price_max",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "interest_tag",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "service_lang_tag",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "duration_tag",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "other_filters_tag",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text activity search. At least one of query, city_id or category_id is required.",
+          "in": "query",
+          "name": "query",
+          "type": "string",
+          "x-example": "universal studios"
+        },
+        {
+          "description": "Klook city id from /klook/destinations or /klook/suggest",
+          "in": "query",
+          "name": "city_id",
+          "type": "integer",
+          "x-example": 28
+        },
+        {
+          "description": "Klook category id from /klook/categories",
+          "in": "query",
+          "name": "category_id",
+          "type": "integer",
+          "x-example": 9
+        },
+        {
+          "default": "recommended",
+          "description": "Result ordering",
+          "enum": [
+            "recommended",
+            "bestselling",
+            "top_rated",
+            "price_low_to_high",
+            "newest"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Minimum price in the response currency; requires price_max",
+          "in": "query",
+          "name": "price_min",
+          "type": "integer",
+          "x-example": 0
+        },
+        {
+          "description": "Maximum price in the response currency; requires price_min",
+          "in": "query",
+          "name": "price_max",
+          "type": "integer",
+          "x-example": 500
+        },
+        {
+          "description": "Interest/topic id from /klook/search/filters; browse only, not with query",
+          "in": "query",
+          "name": "interest_tag",
+          "type": "integer",
+          "x-example": 49423
+        },
+        {
+          "description": "Guided-language id from /klook/search/filters",
+          "in": "query",
+          "name": "service_lang_tag",
+          "type": "integer",
+          "x-example": 3029
+        },
+        {
+          "description": "Duration-bucket id from /klook/search/filters",
+          "in": "query",
+          "name": "duration_tag",
+          "type": "integer",
+          "x-example": 7959
+        },
+        {
+          "description": "Service/feature id from /klook/search/filters",
+          "in": "query",
+          "name": "other_filters_tag",
+          "type": "integer",
+          "x-example": 3013
+        },
+        {
+          "default": 1,
+          "description": "1-based result page",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "default": 20,
+          "description": "Results per page, 1-50",
+          "in": "query",
+          "name": "per_page",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "klook-search-filters": {
+      "id": "klook-search-filters",
+      "method": "GET",
+      "path": "/klook/search/filters",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "vertical",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "experiences",
+            "attractions"
+          ]
+        },
+        {
+          "name": "city_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "category_id",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "experiences",
+          "description": "Product vertical whose filters to return",
+          "enum": [
+            "experiences",
+            "attractions"
+          ],
+          "in": "query",
+          "name": "vertical",
+          "type": "string"
+        },
+        {
+          "description": "Klook city id from /klook/destinations to scope the metadata",
+          "in": "query",
+          "name": "city_id",
+          "type": "integer",
+          "x-example": 28
+        },
+        {
+          "description": "Category id from /klook/categories (experiences) or /klook/attractions/categories (attractions) to scope the metadata",
+          "in": "query",
+          "name": "category_id",
+          "type": "integer",
+          "x-example": 3
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "klook-search-hot-keywords": {
+      "id": "klook-search-hot-keywords",
+      "method": "GET",
+      "path": "/klook/search/hot-keywords",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "city_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "country_id",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Klook city id from /klook/destinations or /klook/suggest to scope the start-page hot words; ignored when country_id is set",
+          "in": "query",
+          "name": "city_id",
+          "type": "integer",
+          "x-example": 28
+        },
+        {
+          "description": "Klook country id from /klook/destinations to read the destination-page hot words instead of the start-page set",
+          "in": "query",
+          "name": "country_id",
+          "type": "integer",
+          "x-example": 12
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "klook-search-unified": {
+      "id": "klook-search-unified",
+      "method": "GET",
+      "path": "/klook/search/unified",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Partial text to suggest for, 1-80 characters",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "tokyo"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "klook-suggest": {
+      "id": "klook-suggest",
+      "method": "GET",
+      "path": "/klook/suggest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Text to complete, 2-80 characters",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "tokyo"
+        },
+        {
+          "default": 10,
+          "description": "Maximum activities to return, 1-20",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 10
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "klook-verticals": {
+      "id": "klook-verticals",
+      "method": "GET",
+      "path": "/klook/verticals",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

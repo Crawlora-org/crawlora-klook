@@ -1,0 +1,42 @@
+{
+  "name": "crawlora/klook",
+  "description": "Crawlora Klook API client with 19 endpoints for public activity and attraction discovery, destinations, and reviews",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "klook",
+    "klook-api",
+    "klook-scraper",
+    "klook-data",
+    "klook-destinations",
+    "klook-reviews"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Klook\\": "php/src/Crawlora/Klook/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Klook\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=klook-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-klook",
+    "docs": "https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=klook-php-api-docs"
+  }
+}
