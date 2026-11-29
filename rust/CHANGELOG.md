@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 — 2026-11-30
+
+- Updated operation contracts: klook-activity, klook-attractions-categories, klook-attractions-destinations, klook-attractions-highlights, klook-attractions-search, klook-attractions-suggest, klook-categories, klook-cities, klook-destinations, klook-hot, klook-interests, klook-recommendations, klook-reviews, klook-search, klook-search-filters, klook-search-hot-keywords, klook-search-unified, klook-suggest, klook-verticals.
+
 ## 0.1.0 — 2026-10-07
 
 - Initial Klook platform clients for Crawlora's hosted API across JavaScript/TypeScript, Python, Go, Ruby, Java, PHP, and Rust.

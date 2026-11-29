@@ -9,7 +9,7 @@ import {
 
 export class KlookClient extends CrawloraClient {
   constructor(options = {}) {
-    super({ ...options, userAgent: options.userAgent ?? "crawlora-klook-js/0.1.0" });
+    super({ ...options, userAgent: options.userAgent ?? "crawlora-klook-js/0.2.0" });
     this["activity"] = (...args) => this.request("klook-activity", ...args);
     this["attractionsCategories"] = (...args) => this.request("klook-attractions-categories", ...args);
     this["attractionsDestinations"] = (...args) => this.request("klook-attractions-destinations", ...args);
@@ -41,5 +41,5 @@ export {
   CrawloraServerError
 };
 export { groups, operations, operationCount, OperationIds } from "./operations.js";
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 export default KlookClient;
