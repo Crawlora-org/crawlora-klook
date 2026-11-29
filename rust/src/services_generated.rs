@@ -13,7 +13,9 @@ pub struct Services {
 impl Services {
     pub(crate) fn new(inner: Arc<ClientInner>) -> Self {
         Self {
-            klook: KlookApi { inner: Arc::clone(&inner) },
+            klook: KlookApi {
+                inner: Arc::clone(&inner),
+            },
         }
     }
 }
@@ -203,109 +205,170 @@ pub struct KlookApi {
 
 impl KlookApi {
     pub async fn activity(&self, params: KlookActivityParams) -> Result<ApiResponse, Error> {
-        self.inner.call("klook-activity", &params, RequestOptions::default()).await
+        self.inner
+            .call("klook-activity", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn attractions_categories(
         &self,
         params: KlookAttractionsCategoriesParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("klook-attractions-categories", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "klook-attractions-categories",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn attractions_destinations(
         &self,
         params: KlookAttractionsDestinationsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("klook-attractions-destinations", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "klook-attractions-destinations",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn attractions_highlights(
         &self,
         params: KlookAttractionsHighlightsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("klook-attractions-highlights", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "klook-attractions-highlights",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn attractions_search(
         &self,
         params: KlookAttractionsSearchParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("klook-attractions-search", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "klook-attractions-search",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn attractions_suggest(
         &self,
         params: KlookAttractionsSuggestParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("klook-attractions-suggest", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "klook-attractions-suggest",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn categories(&self, params: KlookCategoriesParams) -> Result<ApiResponse, Error> {
-        self.inner.call("klook-categories", &params, RequestOptions::default()).await
+        self.inner
+            .call("klook-categories", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn cities(&self, params: KlookCitiesParams) -> Result<ApiResponse, Error> {
-        self.inner.call("klook-cities", &params, RequestOptions::default()).await
+        self.inner
+            .call("klook-cities", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn destinations(
         &self,
         params: KlookDestinationsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("klook-destinations", &params, RequestOptions::default()).await
+        self.inner
+            .call("klook-destinations", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn hot(&self, params: KlookHotParams) -> Result<ApiResponse, Error> {
-        self.inner.call("klook-hot", &params, RequestOptions::default()).await
+        self.inner
+            .call("klook-hot", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn interests(&self, params: KlookInterestsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("klook-interests", &params, RequestOptions::default()).await
+        self.inner
+            .call("klook-interests", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn recommendations(
         &self,
         params: KlookRecommendationsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("klook-recommendations", &params, RequestOptions::default()).await
+        self.inner
+            .call("klook-recommendations", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn reviews(&self, params: KlookReviewsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("klook-reviews", &params, RequestOptions::default()).await
+        self.inner
+            .call("klook-reviews", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn search(&self, params: KlookSearchParams) -> Result<ApiResponse, Error> {
-        self.inner.call("klook-search", &params, RequestOptions::default()).await
+        self.inner
+            .call("klook-search", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn search_filters(
         &self,
         params: KlookSearchFiltersParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("klook-search-filters", &params, RequestOptions::default()).await
+        self.inner
+            .call("klook-search-filters", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn search_hot_keywords(
         &self,
         params: KlookSearchHotKeywordsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("klook-search-hot-keywords", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "klook-search-hot-keywords",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn search_unified(
         &self,
         params: KlookSearchUnifiedParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("klook-search-unified", &params, RequestOptions::default()).await
+        self.inner
+            .call("klook-search-unified", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn suggest(&self, params: KlookSuggestParams) -> Result<ApiResponse, Error> {
-        self.inner.call("klook-suggest", &params, RequestOptions::default()).await
+        self.inner
+            .call("klook-suggest", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn verticals(&self, params: KlookVerticalsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("klook-verticals", &params, RequestOptions::default()).await
+        self.inner
+            .call("klook-verticals", &params, RequestOptions::default())
+            .await
     }
-
 }

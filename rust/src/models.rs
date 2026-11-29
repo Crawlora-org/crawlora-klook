@@ -17,9 +17,17 @@ pub struct ModelAppResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookActivityResponse {
-    #[serde(rename = "activity_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "activity_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub activity_id: Option<i64>,
-    #[serde(rename = "activity_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "activity_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub activity_type: Option<String>,
     #[serde(rename = "booked", default, skip_serializing_if = "Option::is_none")]
     pub booked: Option<String>,
@@ -27,21 +35,49 @@ pub struct ModelKlookActivityResponse {
     pub city_id: Option<i64>,
     #[serde(rename = "city_name", default, skip_serializing_if = "Option::is_none")]
     pub city_name: Option<String>,
-    #[serde(rename = "country_code", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_code",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_code: Option<String>,
-    #[serde(rename = "country_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_id: Option<i64>,
-    #[serde(rename = "country_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_name: Option<String>,
-    #[serde(rename = "date_description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "date_description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub date_description: Option<String>,
-    #[serde(rename = "discount_percent", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "discount_percent",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub discount_percent: Option<i64>,
-    #[serde(rename = "first_publish_time", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "first_publish_time",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub first_publish_time: Option<String>,
     #[serde(rename = "hot_state", default, skip_serializing_if = "Option::is_none")]
     pub hot_state: Option<String>,
-    #[serde(rename = "image_file", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "image_file",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub image_file: Option<String>,
     #[serde(rename = "image_url", default, skip_serializing_if = "Option::is_none")]
     pub image_url: Option<String>,
@@ -49,31 +85,59 @@ pub struct ModelKlookActivityResponse {
     pub language: Option<String>,
     #[serde(rename = "latitude", default, skip_serializing_if = "Option::is_none")]
     pub latitude: Option<f64>,
-    #[serde(rename = "leaf_category_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "leaf_category_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub leaf_category_id: Option<i64>,
     #[serde(rename = "longitude", default, skip_serializing_if = "Option::is_none")]
     pub longitude: Option<f64>,
     #[serde(rename = "min_trip", default, skip_serializing_if = "Option::is_none")]
     pub min_trip: Option<i64>,
-    #[serde(rename = "package_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "package_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub package_count: Option<i64>,
-    #[serde(rename = "package_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "package_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub package_id: Option<i64>,
     #[serde(rename = "price", default, skip_serializing_if = "Option::is_none")]
     pub price: Option<ModelKlookPrice>,
     #[serde(rename = "published", default, skip_serializing_if = "Option::is_none")]
     pub published: Option<bool>,
-    #[serde(rename = "published_languages", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "published_languages",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub published_languages: Option<Vec<String>>,
     #[serde(rename = "rating", default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<f64>,
-    #[serde(rename = "review_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "review_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub review_count: Option<i64>,
     #[serde(rename = "sold_out", default, skip_serializing_if = "Option::is_none")]
     pub sold_out: Option<bool>,
-    #[serde(rename = "start_time", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "start_time",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub start_time: Option<String>,
-    #[serde(rename = "sub_category_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sub_category_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sub_category_id: Option<i64>,
     #[serde(rename = "tags", default, skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<String>>,
@@ -89,13 +153,25 @@ pub struct ModelKlookActivityResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookActivitySummary {
-    #[serde(rename = "activity_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "activity_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub activity_id: Option<i64>,
     #[serde(rename = "booked", default, skip_serializing_if = "Option::is_none")]
     pub booked: Option<String>,
-    #[serde(rename = "category_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "category_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub category_id: Option<i64>,
-    #[serde(rename = "display_price_value", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "display_price_value",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub display_price_value: Option<f64>,
     #[serde(rename = "image_alt", default, skip_serializing_if = "Option::is_none")]
     pub image_alt: Option<String>,
@@ -103,21 +179,45 @@ pub struct ModelKlookActivitySummary {
     pub image_url: Option<String>,
     #[serde(rename = "images", default, skip_serializing_if = "Option::is_none")]
     pub images: Option<Vec<String>>,
-    #[serde(rename = "original_price_value", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "original_price_value",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub original_price_value: Option<f64>,
-    #[serde(rename = "participant_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "participant_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub participant_count: Option<i64>,
     #[serde(rename = "price", default, skip_serializing_if = "Option::is_none")]
     pub price: Option<ModelKlookPrice>,
-    #[serde(rename = "promo_tags", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "promo_tags",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub promo_tags: Option<Vec<ModelKlookPromoTag>>,
-    #[serde(rename = "publish_status", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "publish_status",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub publish_status: Option<i64>,
     #[serde(rename = "rating", default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<f64>,
-    #[serde(rename = "review_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "review_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub review_count: Option<i64>,
-    #[serde(rename = "seo_description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "seo_description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub seo_description: Option<String>,
     #[serde(rename = "sold_out", default, skip_serializing_if = "Option::is_none")]
     pub sold_out: Option<bool>,
@@ -137,9 +237,17 @@ pub struct ModelKlookActivitySummary {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookAttractionCountry {
-    #[serde(rename = "activities", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "activities",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub activities: Option<Vec<ModelKlookActivitySummary>>,
-    #[serde(rename = "country_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_id: Option<i64>,
     #[serde(rename = "image_url", default, skip_serializing_if = "Option::is_none")]
     pub image_url: Option<String>,
@@ -153,7 +261,11 @@ pub struct ModelKlookAttractionCountry {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookAttractionsCategoriesResponse {
-    #[serde(rename = "categories", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "categories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub categories: Option<Vec<ModelKlookCategory>>,
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
@@ -169,13 +281,29 @@ pub struct ModelKlookAttractionsDestinationsResponse {
     pub city_id: Option<i64>,
     #[serde(rename = "countries", default, skip_serializing_if = "Option::is_none")]
     pub countries: Option<Vec<ModelKlookAttractionCountry>>,
-    #[serde(rename = "country_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_count: Option<i64>,
-    #[serde(rename = "country_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_id: Option<i64>,
-    #[serde(rename = "hot_cities", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "hot_cities",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub hot_cities: Option<Vec<ModelKlookNearbyCity>>,
-    #[serde(rename = "nearby_cities", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "nearby_cities",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub nearby_cities: Option<Vec<ModelKlookNearbyCity>>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -183,15 +311,27 @@ pub struct ModelKlookAttractionsDestinationsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookAttractionsHighlightsResponse {
-    #[serde(rename = "button_text", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "button_text",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub button_text: Option<String>,
-    #[serde(rename = "button_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "button_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub button_url: Option<String>,
     #[serde(rename = "city_id", default, skip_serializing_if = "Option::is_none")]
     pub city_id: Option<i64>,
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "country_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_id: Option<i64>,
     #[serde(rename = "groups", default, skip_serializing_if = "Option::is_none")]
     pub groups: Option<Vec<ModelKlookHighlightGroup>>,
@@ -203,15 +343,27 @@ pub struct ModelKlookAttractionsHighlightsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookAttractionsSearchResponse {
-    #[serde(rename = "activities", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "activities",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub activities: Option<Vec<ModelKlookActivitySummary>>,
-    #[serde(rename = "category_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "category_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub category_id: Option<i64>,
     #[serde(rename = "city_id", default, skip_serializing_if = "Option::is_none")]
     pub city_id: Option<i64>,
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "destination", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "destination",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub destination: Option<String>,
     #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
     pub page: Option<i64>,
@@ -227,7 +379,11 @@ pub struct ModelKlookAttractionsSearchResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookCategoriesResponse {
-    #[serde(rename = "categories", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "categories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub categories: Option<Vec<ModelKlookCategory>>,
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
@@ -237,7 +393,11 @@ pub struct ModelKlookCategoriesResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookCategory {
-    #[serde(rename = "category_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "category_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub category_id: Option<i64>,
     #[serde(rename = "children", default, skip_serializing_if = "Option::is_none")]
     pub children: Option<Vec<ModelKlookCategory>>,
@@ -251,9 +411,17 @@ pub struct ModelKlookCategory {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookCountry {
-    #[serde(rename = "country_code", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_code",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_code: Option<String>,
-    #[serde(rename = "country_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_id: Option<i64>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -267,7 +435,11 @@ pub struct ModelKlookCountry {
 pub struct ModelKlookDestinationArea {
     #[serde(rename = "city_id", default, skip_serializing_if = "Option::is_none")]
     pub city_id: Option<i64>,
-    #[serde(rename = "country_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_id: Option<i64>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -287,7 +459,11 @@ pub struct ModelKlookDestinationGroup {
     pub cities: Option<Vec<ModelKlookDestinationArea>>,
     #[serde(rename = "city_id", default, skip_serializing_if = "Option::is_none")]
     pub city_id: Option<i64>,
-    #[serde(rename = "country_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_id: Option<i64>,
     #[serde(rename = "klook_id", default, skip_serializing_if = "Option::is_none")]
     pub klook_id: Option<i64>,
@@ -307,9 +483,17 @@ pub struct ModelKlookDestinationRegion {
     pub areas: Option<Vec<ModelKlookDestinationArea>>,
     #[serde(rename = "groups", default, skip_serializing_if = "Option::is_none")]
     pub groups: Option<Vec<ModelKlookDestinationGroup>>,
-    #[serde(rename = "popular_names", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "popular_names",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub popular_names: Option<Vec<String>>,
-    #[serde(rename = "region_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "region_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub region_name: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -317,15 +501,31 @@ pub struct ModelKlookDestinationRegion {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookDestinationsResponse {
-    #[serde(rename = "area_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "area_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub area_count: Option<i64>,
-    #[serde(rename = "city_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "city_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub city_count: Option<i64>,
     #[serde(rename = "countries", default, skip_serializing_if = "Option::is_none")]
     pub countries: Option<Vec<ModelKlookCountry>>,
-    #[serde(rename = "country_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_count: Option<i64>,
-    #[serde(rename = "group_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "group_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub group_count: Option<i64>,
     #[serde(rename = "regions", default, skip_serializing_if = "Option::is_none")]
     pub regions: Option<Vec<ModelKlookDestinationRegion>>,
@@ -337,9 +537,17 @@ pub struct ModelKlookDestinationsResponse {
 pub struct ModelKlookFilterCity {
     #[serde(rename = "city_id", default, skip_serializing_if = "Option::is_none")]
     pub city_id: Option<i64>,
-    #[serde(rename = "country_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_id: Option<i64>,
-    #[serde(rename = "country_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_name: Option<String>,
     #[serde(rename = "disabled", default, skip_serializing_if = "Option::is_none")]
     pub disabled: Option<bool>,
@@ -353,7 +561,11 @@ pub struct ModelKlookFilterCity {
 pub struct ModelKlookFilterCountry {
     #[serde(rename = "cities", default, skip_serializing_if = "Option::is_none")]
     pub cities: Option<Vec<ModelKlookFilterCity>>,
-    #[serde(rename = "country_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_id: Option<i64>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -411,7 +623,11 @@ pub struct ModelKlookFilterRegion {
     pub countries: Option<Vec<ModelKlookFilterCountry>>,
     #[serde(rename = "region_id", default, skip_serializing_if = "Option::is_none")]
     pub region_id: Option<i64>,
-    #[serde(rename = "region_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "region_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub region_name: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -419,9 +635,17 @@ pub struct ModelKlookFilterRegion {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookHighlightGroup {
-    #[serde(rename = "activities", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "activities",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub activities: Option<Vec<ModelKlookActivitySummary>>,
-    #[serde(rename = "background_color", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "background_color",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub background_color: Option<String>,
     #[serde(rename = "color", default, skip_serializing_if = "Option::is_none")]
     pub color: Option<String>,
@@ -475,7 +699,11 @@ pub struct ModelKlookHotKeywordTabItem {
     pub icon_url: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
-    #[serde(rename = "price_text", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "price_text",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub price_text: Option<String>,
     #[serde(rename = "sub_title", default, skip_serializing_if = "Option::is_none")]
     pub sub_title: Option<String>,
@@ -491,7 +719,11 @@ pub struct ModelKlookHotKeywordTabItem {
 pub struct ModelKlookHotKeywordsResponse {
     #[serde(rename = "city_id", default, skip_serializing_if = "Option::is_none")]
     pub city_id: Option<i64>,
-    #[serde(rename = "country_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_id: Option<i64>,
     #[serde(rename = "hot_words", default, skip_serializing_if = "Option::is_none")]
     pub hot_words: Option<Vec<ModelKlookHotKeyword>>,
@@ -505,9 +737,17 @@ pub struct ModelKlookHotKeywordsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookHotResponse {
-    #[serde(rename = "categories", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "categories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub categories: Option<ModelKlookHotGroup>,
-    #[serde(rename = "city_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "city_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub city_count: Option<i64>,
     #[serde(rename = "groups", default, skip_serializing_if = "Option::is_none")]
     pub groups: Option<Vec<ModelKlookHotGroup>>,
@@ -519,9 +759,17 @@ pub struct ModelKlookHotResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookHotValue {
-    #[serde(rename = "business_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "business_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub business_name: Option<String>,
-    #[serde(rename = "country_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_name: Option<String>,
     #[serde(rename = "favorite", default, skip_serializing_if = "Option::is_none")]
     pub favorite: Option<bool>,
@@ -533,29 +781,61 @@ pub struct ModelKlookHotValue {
     pub image_url: Option<String>,
     #[serde(rename = "instant", default, skip_serializing_if = "Option::is_none")]
     pub instant: Option<bool>,
-    #[serde(rename = "is_current_location", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "is_current_location",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_current_location: Option<bool>,
-    #[serde(rename = "market_price", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "market_price",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub market_price: Option<i64>,
-    #[serde(rename = "market_price_text", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "market_price_text",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub market_price_text: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(rename = "participants", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "participants",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub participants: Option<i64>,
-    #[serde(rename = "participants_format", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "participants_format",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub participants_format: Option<String>,
     #[serde(rename = "score", default, skip_serializing_if = "Option::is_none")]
     pub score: Option<f64>,
-    #[serde(rename = "selling_price", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "selling_price",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub selling_price: Option<i64>,
-    #[serde(rename = "selling_price_text", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "selling_price_text",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub selling_price_text: Option<String>,
     #[serde(rename = "seo_url", default, skip_serializing_if = "Option::is_none")]
     pub seo_url: Option<String>,
     #[serde(rename = "sold_out", default, skip_serializing_if = "Option::is_none")]
     pub sold_out: Option<bool>,
-    #[serde(rename = "start_time", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "start_time",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub start_time: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
@@ -571,9 +851,17 @@ pub struct ModelKlookHotValue {
 pub struct ModelKlookInterestEntry {
     #[serde(rename = "city_id", default, skip_serializing_if = "Option::is_none")]
     pub city_id: Option<i64>,
-    #[serde(rename = "country_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_id: Option<i64>,
-    #[serde(rename = "interest_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "interest_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub interest_id: Option<i64>,
     #[serde(rename = "slug", default, skip_serializing_if = "Option::is_none")]
     pub slug: Option<String>,
@@ -587,7 +875,11 @@ pub struct ModelKlookInterestEntry {
 pub struct ModelKlookInterestsResponse {
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "interest_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "interest_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub interest_count: Option<i64>,
     #[serde(rename = "interests", default, skip_serializing_if = "Option::is_none")]
     pub interests: Option<Vec<ModelKlookInterestEntry>>,
@@ -599,7 +891,11 @@ pub struct ModelKlookInterestsResponse {
 pub struct ModelKlookNearbyCity {
     #[serde(rename = "city_id", default, skip_serializing_if = "Option::is_none")]
     pub city_id: Option<i64>,
-    #[serde(rename = "distance_km", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "distance_km",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub distance_km: Option<String>,
     #[serde(rename = "image_url", default, skip_serializing_if = "Option::is_none")]
     pub image_url: Option<String>,
@@ -615,9 +911,17 @@ pub struct ModelKlookNearbyCity {
 pub struct ModelKlookPlaceEntry {
     #[serde(rename = "city_id", default, skip_serializing_if = "Option::is_none")]
     pub city_id: Option<i64>,
-    #[serde(rename = "country_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_id: Option<i64>,
-    #[serde(rename = "last_modified", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "last_modified",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub last_modified: Option<String>,
     #[serde(rename = "slug", default, skip_serializing_if = "Option::is_none")]
     pub slug: Option<String>,
@@ -641,7 +945,11 @@ pub struct ModelKlookPlacesResponse {
     pub query: Option<String>,
     #[serde(rename = "scope", default, skip_serializing_if = "Option::is_none")]
     pub scope: Option<String>,
-    #[serde(rename = "sitemap_total", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sitemap_total",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sitemap_total: Option<i64>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -653,15 +961,35 @@ pub struct ModelKlookPlacesResponse {
 pub struct ModelKlookPrice {
     #[serde(rename = "currency", default, skip_serializing_if = "Option::is_none")]
     pub currency: Option<String>,
-    #[serde(rename = "currency_symbol", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "currency_symbol",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub currency_symbol: Option<String>,
-    #[serde(rename = "discount_text", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "discount_text",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub discount_text: Option<String>,
-    #[serde(rename = "from_price", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "from_price",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub from_price: Option<String>,
-    #[serde(rename = "original_price", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "original_price",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub original_price: Option<String>,
-    #[serde(rename = "sale_price", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sale_price",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sale_price: Option<String>,
     #[serde(rename = "to_price", default, skip_serializing_if = "Option::is_none")]
     pub to_price: Option<String>,
@@ -685,13 +1013,25 @@ pub struct ModelKlookPromoTag {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookRecommendationCategory {
-    #[serde(rename = "activities", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "activities",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub activities: Option<Vec<ModelKlookActivitySummary>>,
-    #[serde(rename = "background_color", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "background_color",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub background_color: Option<String>,
     #[serde(rename = "icon", default, skip_serializing_if = "Option::is_none")]
     pub icon: Option<String>,
-    #[serde(rename = "see_more_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "see_more_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub see_more_url: Option<String>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -701,11 +1041,23 @@ pub struct ModelKlookRecommendationCategory {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookRecommendationsResponse {
-    #[serde(rename = "button_text", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "button_text",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub button_text: Option<String>,
-    #[serde(rename = "button_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "button_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub button_url: Option<String>,
-    #[serde(rename = "categories", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "categories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub categories: Option<Vec<ModelKlookRecommendationCategory>>,
     #[serde(rename = "city_id", default, skip_serializing_if = "Option::is_none")]
     pub city_id: Option<i64>,
@@ -719,9 +1071,17 @@ pub struct ModelKlookRecommendationsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookReview {
-    #[serde(rename = "activity_title", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "activity_title",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub activity_title: Option<String>,
-    #[serde(rename = "activity_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "activity_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub activity_url: Option<String>,
     #[serde(rename = "content", default, skip_serializing_if = "Option::is_none")]
     pub content: Option<String>,
@@ -753,21 +1113,41 @@ pub struct ModelKlookReviewsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookSearchFiltersResponse {
-    #[serde(rename = "available_dates", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "available_dates",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub available_dates: Option<Vec<String>>,
-    #[serde(rename = "category_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "category_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub category_id: Option<i64>,
     #[serde(rename = "city_id", default, skip_serializing_if = "Option::is_none")]
     pub city_id: Option<i64>,
-    #[serde(rename = "destination", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "destination",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub destination: Option<String>,
-    #[serde(rename = "destinations", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "destinations",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub destinations: Option<Vec<ModelKlookFilterRegion>>,
     #[serde(rename = "filters", default, skip_serializing_if = "Option::is_none")]
     pub filters: Option<Vec<ModelKlookFilterGroup>>,
     #[serde(rename = "price", default, skip_serializing_if = "Option::is_none")]
     pub price: Option<ModelKlookFilterPrice>,
-    #[serde(rename = "sort_options", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sort_options",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_options: Option<Vec<String>>,
     #[serde(rename = "vertical", default, skip_serializing_if = "Option::is_none")]
     pub vertical: Option<String>,
@@ -777,15 +1157,27 @@ pub struct ModelKlookSearchFiltersResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookSearchResponse {
-    #[serde(rename = "activities", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "activities",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub activities: Option<Vec<ModelKlookActivitySummary>>,
-    #[serde(rename = "category_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "category_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub category_id: Option<i64>,
     #[serde(rename = "city_id", default, skip_serializing_if = "Option::is_none")]
     pub city_id: Option<i64>,
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "destination", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "destination",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub destination: Option<String>,
     #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
     pub page: Option<i64>,
@@ -803,27 +1195,55 @@ pub struct ModelKlookSearchResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookSuggestActivity {
-    #[serde(rename = "activity_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "activity_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub activity_id: Option<i64>,
     #[serde(rename = "booked", default, skip_serializing_if = "Option::is_none")]
     pub booked: Option<String>,
-    #[serde(rename = "category_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "category_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub category_id: Option<i64>,
-    #[serde(rename = "category_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "category_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub category_name: Option<String>,
     #[serde(rename = "city_id", default, skip_serializing_if = "Option::is_none")]
     pub city_id: Option<i64>,
     #[serde(rename = "city_name", default, skip_serializing_if = "Option::is_none")]
     pub city_name: Option<String>,
-    #[serde(rename = "country_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_id: Option<i64>,
-    #[serde(rename = "country_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_name: Option<String>,
     #[serde(rename = "currency", default, skip_serializing_if = "Option::is_none")]
     pub currency: Option<String>,
-    #[serde(rename = "discount_percent", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "discount_percent",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub discount_percent: Option<i64>,
-    #[serde(rename = "from_price", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "from_price",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub from_price: Option<String>,
     #[serde(rename = "hot_state", default, skip_serializing_if = "Option::is_none")]
     pub hot_state: Option<String>,
@@ -833,31 +1253,63 @@ pub struct ModelKlookSuggestActivity {
     pub image_url: Option<String>,
     #[serde(rename = "latitude", default, skip_serializing_if = "Option::is_none")]
     pub latitude: Option<f64>,
-    #[serde(rename = "leaf_category_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "leaf_category_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub leaf_category_id: Option<i64>,
-    #[serde(rename = "leaf_category_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "leaf_category_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub leaf_category_name: Option<String>,
     #[serde(rename = "longitude", default, skip_serializing_if = "Option::is_none")]
     pub longitude: Option<f64>,
-    #[serde(rename = "market_price", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "market_price",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub market_price: Option<String>,
     #[serde(rename = "min_trip", default, skip_serializing_if = "Option::is_none")]
     pub min_trip: Option<i64>,
-    #[serde(rename = "participant_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "participant_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub participant_count: Option<i64>,
     #[serde(rename = "published", default, skip_serializing_if = "Option::is_none")]
     pub published: Option<bool>,
     #[serde(rename = "rating", default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<f64>,
-    #[serde(rename = "review_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "review_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub review_count: Option<i64>,
-    #[serde(rename = "sell_price", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sell_price",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sell_price: Option<String>,
-    #[serde(rename = "seo_description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "seo_description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub seo_description: Option<String>,
     #[serde(rename = "sold_out", default, skip_serializing_if = "Option::is_none")]
     pub sold_out: Option<bool>,
-    #[serde(rename = "start_time", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "start_time",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub start_time: Option<String>,
     #[serde(rename = "subtitle", default, skip_serializing_if = "Option::is_none")]
     pub subtitle: Option<String>,
@@ -875,19 +1327,39 @@ pub struct ModelKlookSuggestActivity {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookSuggestCity {
-    #[serde(rename = "banner_path", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "banner_path",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub banner_path: Option<String>,
     #[serde(rename = "city_id", default, skip_serializing_if = "Option::is_none")]
     pub city_id: Option<i64>,
-    #[serde(rename = "country_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_id: Option<i64>,
-    #[serde(rename = "country_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_name: Option<String>,
     #[serde(rename = "disabled", default, skip_serializing_if = "Option::is_none")]
     pub disabled: Option<bool>,
-    #[serde(rename = "image_path", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "image_path",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub image_path: Option<String>,
-    #[serde(rename = "keyword_level", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "keyword_level",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub keyword_level: Option<i64>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -901,7 +1373,11 @@ pub struct ModelKlookSuggestCity {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookSuggestCountry {
-    #[serde(rename = "country_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_id: Option<i64>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -913,7 +1389,11 @@ pub struct ModelKlookSuggestCountry {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookSuggestResponse {
-    #[serde(rename = "activities", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "activities",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub activities: Option<Vec<ModelKlookSuggestActivity>>,
     #[serde(rename = "cities", default, skip_serializing_if = "Option::is_none")]
     pub cities: Option<Vec<ModelKlookSuggestCity>>,
@@ -927,13 +1407,25 @@ pub struct ModelKlookSuggestResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelKlookUnifiedSearchResponse {
-    #[serde(rename = "activity_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "activity_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub activity_count: Option<i64>,
     #[serde(rename = "query", default, skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
-    #[serde(rename = "suggestions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "suggestions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub suggestions: Option<Vec<ModelKlookUnifiedSuggestion>>,
-    #[serde(rename = "total_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "total_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub total_count: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -945,7 +1437,11 @@ pub struct ModelKlookUnifiedSuggestion {
     pub icon_url: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
-    #[serde(rename = "is_vertical", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "is_vertical",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_vertical: Option<bool>,
     #[serde(rename = "score", default, skip_serializing_if = "Option::is_none")]
     pub score: Option<f64>,
@@ -955,7 +1451,11 @@ pub struct ModelKlookUnifiedSuggestion {
     pub title: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
-    #[serde(rename = "upstream_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "upstream_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub upstream_type: Option<i64>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
