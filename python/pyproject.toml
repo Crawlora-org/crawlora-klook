@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "crawlora-klook"
 version = "0.2.0"
-description = "Crawlora Klook API client with 19 endpoints for public activity and attraction discovery, destinations, and reviews"
+description = "Python client for Crawlora's hosted Klook API. Access public activity and attraction discovery, destinations, and reviews."
 readme = "README.md"
 keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "klook", "klook-api", "klook-scraper", "klook-data", "klook-destinations", "klook-reviews"]
 requires-python = ">=3.10"

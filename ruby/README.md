@@ -2,6 +2,8 @@
 
 This Ruby gem calls Crawlora's hosted Klook API at `https://api.crawlora.net/api/v1`. It exposes 19 endpoints covering public activity and attraction discovery, destinations, and reviews; it does not call or scrape Klook directly. Requests require your Crawlora API key and use your account's service plan.
 
+[Try in Playground](https://crawlora.net/playground?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=klook-ruby-playground) · [Sign up](https://crawlora.net/signup?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=klook-ruby-signup) · [Get an API key](https://crawlora.net/app/api-keys?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=klook-ruby-api-keys) · [Pricing](https://crawlora.net/pricing?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=klook-ruby-pricing)
+
 ## Install
 
 ```ruby

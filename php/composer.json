@@ -1,6 +1,6 @@
 {
   "name": "crawlora/klook",
-  "description": "Crawlora Klook API client with 19 endpoints for public activity and attraction discovery, destinations, and reviews",
+  "description": "PHP client for Crawlora's hosted Klook API. Access public activity and attraction discovery, destinations, and reviews.",
   "keywords": [
     "crawlora",
     "api-client",
@@ -37,6 +37,6 @@
   "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=klook-php-homepage",
   "support": {
     "source": "https://github.com/Crawlora-org/crawlora-klook",
-    "docs": "https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=klook-php-api-docs"
+    "docs": "https://github.com/Crawlora-org/crawlora-klook/blob/main/php/README.md"
   }
 }

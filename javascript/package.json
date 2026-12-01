@@ -1,7 +1,7 @@
 {
   "name": "@crawlora-org/klook",
   "version": "0.2.0",
-  "description": "Crawlora Klook API client with 19 endpoints for public activity and attraction discovery, destinations, and reviews",
+  "description": "JavaScript and TypeScript client for Crawlora's hosted Klook API. Access public activity and attraction discovery, destinations, and reviews.",
   "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=klook-javascript-homepage",
   "bugs": { "url": "https://github.com/Crawlora-org/crawlora-klook/issues" },
   "keywords": ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "klook", "klook-api", "klook-scraper", "klook-data", "klook-destinations", "klook-reviews"],
